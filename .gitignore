@@ -1,0 +1,137 @@
+# ==============================================================================
+# 1. LARGE DATASETS, SEC DISCLOSURES & PYTORCH TENSORS
+# ==============================================================================
+# Ignore raw, interim, and processed data directories
+data/
+data/raw/
+data/processed/
+data/interim/
+
+# Ignore large financial datasets & raw filings
+*.parquet
+*.tsv
+*.csv
+*.xml
+*.json
+*.feather
+*.h5
+*.hdf5
+
+# Ignore saved PyTorch model weights, checkpoints, & graph tensors (.pt / .pth)
+*.pt
+*.pth
+*.ckpt
+models/*.bin
+checkpoints/
+
+# Ignore training output logs, metrics, & tensorboard runs
+logs/
+runs/
+*.log
+*.tfevents*
+
+# ==============================================================================
+# 2. PYTHON ENVIRONMENT & BUILD ARTIFACTS
+# ==============================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (conda, venv, poetry, pipenv)
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook checkpoints & auto-saved outputs
+.ipynb_checkpoints
+*-checkpoint.ipynb
+
+# Packaging & build artifacts
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Pytest / coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
+.nox/
+.tox/
+
+# ==============================================================================
+# 3. LATEX BUILD ARTIFACTS (VS Code / LaTeX Workshop)
+# ==============================================================================
+# Keeps source (.tex, .bib, graphics), but ignores compiler output clutter
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex.gz(busy)
+*.toc
+*.xdv
+*.nav
+*.snm
+
+# ==============================================================================
+# 4. IDE, EDITORS & ENVIRONMENT SECRETS
+# ==============================================================================
+# VS Code (Ignores workspace settings, keeps project configs if needed)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# PyCharm / JetBrains IDEs
+.idea/
+
+# Editor swap files
+*.swp
+*.swo
+*~
+
+# Environment variables & local secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# ==============================================================================
+# 5. OPERATING SYSTEM ARTIFACTS
+# ==============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
