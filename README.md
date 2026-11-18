@@ -1,4 +1,4 @@
-# 1970s Rock Music Credits Hypergraph (`rock-credits-hypergraph`)
+# 1970s Rock Music Credits Hypergraph (`hypergraph-music-representation`)
 
 ## Overview
 This repository contains a graph and hypergraph learning framework built on `PyTorch Geometric` to model 1970s US/UK rock recording sessions.
