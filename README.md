@@ -17,7 +17,7 @@ Instead of reducing multi-person recording sessions into pairwise cliques, this 
 │   ├── config.py       # Shared paths and settings (data location, years, DuckDB limits)
 │   └── README.md       # Step-by-step guide to scripts 00-05
 ├── notebooks/          # Exploratory analysis of the pilot and the collaboration network
-├── docs/               # Project proposal and the detailed MusicBrainz plan
+├── docs/               # Project proposal
 ├── data/               # NOT in git: dumps, Parquet tables and processed outputs (created by the pipeline)
 └── requirements.txt
 ```
@@ -54,3 +54,17 @@ Settings, via environment variables:
 **Dump version.** MusicBrainz only keeps the latest few full exports online, so a fresh run downloads the newest dump and counts will differ slightly from earlier results. The downloaded dump ID is written to `data/raw/DUMP_ID`. Results in the notebooks so far come from the dump dated 2026-10-28 (replication sequence 190070, schema 31).
 
 See [`data_extraction/README.md`](data_extraction/README.md) for what each script does and its outputs.
+
+## Roadmap
+
+Possible next extensions to the MusicBrainz pilot:
+
+- Compare 1970s US and UK coverage.
+- Test artist communities by recording, album, release, or decade.
+- Distinguish performer, producer, songwriter, and instrumental roles.
+- Add band membership (`l_artist_artist`) without expanding group credits into all members by default.
+- Add lineage edges from `l_recording_recording` and `l_work_work`.
+- Add secondary MusicBrainz data such as genres or country.
+- Build role-specific and multi-layer networks.
+- Export the retained graph to a graph-learning framework (PyTorch Geometric).
+- Add Discogs credits if MusicBrainz coverage is not sufficient.
