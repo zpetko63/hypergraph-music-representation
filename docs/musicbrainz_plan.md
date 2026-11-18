@@ -14,7 +14,7 @@ MusicBrainz dump
     -> 1970s pilot recordings and recording credits
     -> 03_coverage_audit.py
     -> coverage checks
-    -> 04 build incidence.py
+    -> 04_build_incidence.py
     -> recording- and album-level artist incidence tables
     -> 05_build_network.py
     -> NetworkX graph, node table, edge table, and incidence table
@@ -39,32 +39,33 @@ artist A -- artist B
 An edge weight is the number of recordings on which A and B appear in the
 same selected credit set.
 
-Run scripts from their extraction directory because paths are relative to that
-directory:
-
-```powershell
-cd "C:\Users\zpetk\OneDrive\Desktop\hypergraph-music-representations\data\MusicBrainz Extraction"
-```
+Scripts read all paths from `data_extraction/config.py`, so they can be run
+from any directory. The commands below assume the repo root.
 
 ## Directory layout
 
 ```text
-data/MusicBrainz Extraction/
+data_extraction/
+    config.py
+    00_download_dump.py
     01_convert_to_parquet.py
     02_extract_pilot.py
     03_coverage_audit.py
-    04 build incidence.py
+    04_build_incidence.py
     05_build_network.py
+
+data/                (gitignored, created by the scripts)
+    downloads/
     raw/mbdump/
-    data/parquet/
-    data/processed/
+    parquet/
+    processed/
 
 notebooks/
     01_data_exploration.ipynb
     02_network_exploration.ipynb
 ```
 
-- `raw/mbdump/` contains extracted PostgreSQL COPY tables from the dump.
+- `data/raw/mbdump/` contains extracted PostgreSQL COPY tables from the dump.
 - `data/parquet/` contains normalized, queryable copies of selected tables.
 - `data/processed/` contains pilot and graph-ready outputs.
 - The notebooks inspect the processed data without modifying it.
@@ -82,7 +83,7 @@ The project currently uses:
 Install Python packages as needed:
 
 ```powershell
-python -m pip install duckdb pandas pyarrow networkx matplotlib
+python -m pip install -r requirements.txt
 ```
 
 The project may later use PyTorch Geometric or another graph-learning library
@@ -122,7 +123,7 @@ tables, artist credits, and relationship role types:
 Run:
 
 ```powershell
-python "01_convert_to_parquet.py"
+python data_extraction/01_convert_to_parquet.py
 ```
 
 ## 2. `02_extract_pilot.py`
@@ -158,11 +159,11 @@ Outputs in `data/processed/`:
 Run:
 
 ```powershell
-python "02_extract_pilot.py"
+python data_extraction/02_extract_pilot.py
 ```
 
 Change `YEAR_MIN` and `YEAR_MAX` in this script to construct a different time
-window. Keep the same boundaries synchronized with `04 build incidence.py`.
+window. Keep the same boundaries synchronized with `04_build_incidence.py`.
 
 ## 3. `03_coverage_audit.py`
 
@@ -175,7 +176,7 @@ Purpose:
 Run:
 
 ```powershell
-python "03_coverage_audit.py"
+python data_extraction/03_coverage_audit.py
 ```
 
 This script asks whether the pilot has enough explicit detail to support
@@ -187,7 +188,7 @@ Script 03 currently audits recording-level relationships. Its result should be
 interpreted together with primary artist credits and the expanded credit
 sources created by script 04.
 
-## 4. `04 build incidence.py`
+## 4. `04_build_incidence.py`
 
 Purpose:
 
@@ -236,7 +237,7 @@ artists associated with each recording or album under several source sets.
 Run:
 
 ```powershell
-python "04 build incidence.py"
+python data_extraction/04_build_incidence.py
 ```
 
 ## 5. `05_build_network.py`
@@ -258,23 +259,23 @@ primary + detail + release + release_group
 Composers are excluded by default:
 
 ```powershell
-python "05_build_network.py"
+python data_extraction/05_build_network.py
 ```
 
 Include composers explicitly:
 
 ```powershell
-python "05_build_network.py" --sources primary detail release release_group composer
+python data_extraction/05_build_network.py --sources primary detail release release_group composer
 ```
 
 Optional filters:
 
 ```powershell
 # Require two shared recordings for every collaboration edge.
-python "05_build_network.py" --min-weight 2
+python data_extraction/05_build_network.py --min-weight 2
 
 # Also remove artists with fewer than three graph neighbors.
-python "05_build_network.py" --min-weight 2 --min-degree 3
+python data_extraction/05_build_network.py --min-weight 2 --min-degree 3
 ```
 
 Outputs in `data/processed/`:
