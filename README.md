@@ -3,15 +3,15 @@
 ## Overview
 This repository contains a graph and hypergraph learning framework built on `PyTorch Geometric` to model 1970s US/UK rock recording sessions.
 
-Instead of reducing multi-person recording sessions into pairwise cliques, this project models track-level credit lists from MusicBrainz and Discogs as hyperedges over credited musicians, producers, and songwriters. The platform provides a modular data pipeline and experimental scaffold for graph-based machine learning across four primary applications[cite: 1, 2]:
+Instead of reducing multi-person recording sessions into pairwise cliques, this project models track-level credit lists from MusicBrainz and Discogs as hyperedges over credited musicians, producers, and songwriters. The platform provides a modular data pipeline and experimental scaffold for graph-based machine learning across four primary applications:
 
-- **Session-Structure Analysis**: Characterizing session size, role mix, and ensemble reuse by genre, label, and year[cite: 2].
-- **Collaborator Prediction**: Ranking missing musicians and roles from partial recording credit lists[cite: 2, 5].
-- **Scene Discovery**: Grouping artists into scenes using hypergraph clustering and community detection[cite: 2, 5].
-- **Bridge-Figure Identification**: Detecting key cross-scene bridging musicians and comparing against historical accounts[cite: 2, 5].
+- **Session-Structure Analysis**: Characterizing session size, role mix, and ensemble reuse by genre, label, and year.
+- **Collaborator Prediction**: Ranking missing musicians and roles from partial recording credit lists.
+- **Scene Discovery**: Grouping artists into scenes using hypergraph clustering and community detection.
+- **Bridge-Figure Identification**: Detecting key cross-scene bridging musicians and comparing against historical accounts.
 
 ## System Architecture
-The repository is structured as a modular engine divided into data ingestion, incidence hypergraph construction, baselines, and hypergraph neural network models[cite: 1, 3, 4]:
+The repository is structured as a modular engine divided into data ingestion, incidence hypergraph construction, baselines, and hypergraph neural network models:
 
 ```text
 ├── data/               # Local data storage (MusicBrainz/Discogs dumps, coverage audits, & processed hypergraphs)
