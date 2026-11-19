@@ -71,7 +71,7 @@ def main():
         digest, name = line.split(maxsplit=1)
         checksums[name.lstrip("*")] = digest
 
-    archives = ["mbdump.tar.bz2"] + (["mbdump-derived.tar.bz2"] if args.derived else [])
+    archives = ["mbdump.tar.bz2","mbdump-derived.tar.bz2"]
     DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
