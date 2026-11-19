@@ -2,14 +2,15 @@
 
     python data_extraction/00_download_dump.py                 # latest dump
     python data_extraction/00_download_dump.py --dump 20261118-002316
-    python data_extraction/00_download_dump.py --derived       # also tags/genres
+    python data_extraction/00_download_dump.py --no-derived    # skip tags/genres
 
 The mirror only keeps the most recent few dumps, so the exact dump used for an
 analysis may disappear. The dump ID that was downloaded is written to
 data/raw/DUMP_ID; record it alongside any results you report.
 
 Archives are checked against the mirror's SHA256SUMS before extraction.
-The main dump is about 7 GB compressed and about 27 GB extracted.
+The main dump is about 7 GB compressed and about 27 GB extracted; the derived
+dump (tags and genres) adds about 0.5 GB compressed.
 """
 import argparse
 import hashlib
@@ -54,8 +55,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dump", default="LATEST",
                         help="Dump directory name, e.g. 20261118-002316 (default: latest).")
-    parser.add_argument("--derived", action="store_true",
-                        help="Also download mbdump-derived.tar.bz2 (tags, genres, ratings).")
+    parser.add_argument("--no-derived", dest="derived", action="store_false",
+                        help="Skip mbdump-derived.tar.bz2 (tags and genres, needed by "
+                             "05_genre_labels.py).")
     parser.add_argument("--delete-archives", action="store_true",
                         help="Delete the .tar.bz2 files after a successful extraction.")
     args = parser.parse_args()

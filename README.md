@@ -13,16 +13,19 @@ Instead of reducing multi-person recording sessions into pairwise cliques, this 
 ## Repository layout
 
 ```text
-├── data_extraction/    # MusicBrainz pipeline: download, Parquet conversion, pilot, incidence, network
-│   ├── config.py       # Shared paths and settings (data location, years, DuckDB limits)
-│   └── README.md       # Step-by-step guide to scripts 00-05
-├── notebooks/          # Exploratory analysis of the pilot and the collaboration network
+├── data_extraction/    # MusicBrainz pipeline: download -> Parquet -> pilot -> incidence -> labels -> hypergraph -> views
+│   ├── config.py       # Shared paths and settings (data location, years, sources, seed, DuckDB limits)
+│   ├── subgenres.csv   # Rock genre tags -> subgenre classes (edit to change the classes)
+│   └── README.md       # Step-by-step guide to scripts 00-07
+├── src/hgmusic/        # Loaders for the hypergraph, labels and graph views (models will go here)
+├── notebooks/          # 01 pilot data, 02 network view, 03 rock network and labels, 04 network in detail
+├── tests/              # Consistency checks on the pipeline outputs (skipped if data is missing)
 ├── docs/               # Project proposal
 ├── data/               # NOT in git: dumps, Parquet tables and processed outputs (created by the pipeline)
 └── requirements.txt
 ```
 
-Planned, not yet implemented: `src/` (PyTorch Geometric hypergraph builders and models such as Clique GCN, Bipartite GraphSAGE, HGNN and HNHN/AllSet), Discogs ingestion, `tests/` and `checkpoints/`.
+Planned, not yet implemented: models in `src/` (Clique GCN/Node2Vec, Bipartite GraphSAGE, HGNN, HNHN/AllSet with PyTorch Geometric), Discogs ingestion, and `checkpoints/`.
 
 ## Reproducing the data
 
@@ -33,15 +36,21 @@ python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
 
-python data_extraction/00_download_dump.py     # ~7 GB download, ~27 GB extracted
+python data_extraction/00_download_dump.py     # ~7.5 GB download, ~27 GB extracted
 python data_extraction/01_convert_to_parquet.py
 python data_extraction/02_extract_pilot.py
 python data_extraction/03_coverage_audit.py
 python data_extraction/04_build_incidence.py
-python data_extraction/05_build_network.py
+python data_extraction/05_genre_labels.py
+python data_extraction/06_build_hypergraph.py
+python data_extraction/07_build_view.py --rock-only    # main view; see the guide for others
+
+python -m pytest tests
 ```
 
 Then open the notebooks in `notebooks/`. Scripts can be run from any directory.
+
+**Data model.** The base hypergraph (`data/processed/hypergraph/`) keeps every credit with fixed integer IDs. Filtered, unweighted artist graphs are built from it as named views (`data/processed/views/<name>/`), each with a manifest of the options that produced it. The default view keeps rock albums only and links artists who share 2+ albums through main-artist or recording-level credits.
 
 Settings, via environment variables:
 

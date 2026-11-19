@@ -7,6 +7,8 @@ Run after 01_convert_to_parquet.py and 02_extract_pilot.py have finished:
 Outputs (data/processed/):
   incidence_recording.parquet : recording_id, artist_id, source, role
   incidence_album.parquet     : rg_id, artist_id, source, role
+  recording_album.parquet     : recording_id, rg_id (which studio albums each
+                                pilot recording appears on)
 
 `source` records where each credit came from, so you can filter to a stricter
 definition later (for example only 'primary' and 'detail'):
@@ -28,14 +30,11 @@ Notes
 import os
 import time
 
-from config import PARQUET_DIR, PROCESSED_DIR, VARIOUS_ARTISTS, YEAR_MAX, YEAR_MIN, connect, sql_path
+from config import (PARQUET_DIR, PLACEHOLDER_NAMES, PROCESSED_DIR, VARIOUS_ARTISTS, YEAR_MAX,
+                    YEAR_MIN, connect, sql_path)
 
 P = sql_path(PARQUET_DIR)
 PROC = sql_path(PROCESSED_DIR)
-PLACEHOLDER_NAMES = [
-    "various artists", "[unknown]", "[anonymous]", "[traditional]", "[no artist]",
-    "[data]", "[dialogue]", "[theatre]", "[disney]", "[special purpose artist]",
-]
 
 os.makedirs(PROC, exist_ok=True)
 con = connect()
@@ -108,8 +107,10 @@ n_pilot = con.execute("SELECT COUNT(*) FROM pilot").fetchone()[0]
 n_mapped = con.execute("SELECT COUNT(DISTINCT recording_id) FROM rec_release").fetchone()[0]
 step(f"{n_mapped:,} of {n_pilot:,} pilot recordings mapped to a studio release")
 if n_mapped < 0.99 * n_pilot:
-    print("  WARNING: many pilot recordings did not map. Check that YEAR_MIN/YEAR_MAX "
-          "match 02_extract_pilot.py and that it was run on the same data.")
+    print("  WARNING: many pilot recordings did not map. Check that 02_extract_pilot.py "
+          "was run on the same data.")
+con.execute(f"""COPY (SELECT DISTINCT recording_id, rg_id FROM rec_release)
+                TO '{PROC}/recording_album.parquet' (FORMAT PARQUET)""")
 
 # ---------------------------------------------------------------- recording-level credits
 step("Collecting primary, detail and composer credits")

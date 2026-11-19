@@ -41,12 +41,21 @@ TABLES = {
     "l_work_work": ["id", "link", "work0_id", "work1_id"],
     "l_artist_release": ["id", "link", "artist_id", "release_id"],
     "l_artist_release_group": ["id", "link", "artist_id", "release_group_id"],
+    "artist_type": ["id", "name"],
+    # Tags and genres (from the derived dump): used by 05_genre_labels.py
+    "tag": ["id", "name", "ref_count"],
+    "genre": ["id", "gid", "name"],
+    "release_group_tag": ["release_group", "tag", "count"],
+    "artist_tag": ["artist", "tag", "count"],
 }
 
 for table, cols in TABLES.items():
     if os.path.exists(f"{OUT}/{table}.parquet"):
         print(f"{table}: already converted, skipping")
         continue
+    if not os.path.exists(f"{RAW}/{table}"):
+        raise SystemExit(f"{table}: missing from {RAW}. Tag and genre tables come from "
+                         "the derived dump; rerun 00_download_dump.py without --no-derived.")
     names = ", ".join(f"'{c}'" for c in cols)
     con.execute(f"""
         COPY (SELECT * FROM read_csv('{RAW}/{table}', delim='\t', header=false,
