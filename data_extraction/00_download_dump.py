@@ -2,7 +2,6 @@
 
     python data_extraction/00_download_dump.py                 # latest dump
     python data_extraction/00_download_dump.py --dump 20261118-002316
-    python data_extraction/00_download_dump.py --derived       # also tags/genres
 
 The mirror only keeps the most recent few dumps, so the exact dump used for an
 analysis may disappear. The dump ID that was downloaded is written to
@@ -54,8 +53,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dump", default="LATEST",
                         help="Dump directory name, e.g. 20261118-002316 (default: latest).")
-    parser.add_argument("--derived", action="store_true",
-                        help="Also download mbdump-derived.tar.bz2 (tags, genres, ratings).")
     parser.add_argument("--delete-archives", action="store_true",
                         help="Delete the .tar.bz2 files after a successful extraction.")
     args = parser.parse_args()
@@ -69,7 +66,7 @@ def main():
         digest, name = line.split(maxsplit=1)
         checksums[name.lstrip("*")] = digest
 
-    archives = ["mbdump.tar.bz2"] + (["mbdump-derived.tar.bz2"] if args.derived else [])
+    archives = ["mbdump.tar.bz2","mbdump-derived.tar.bz2"]
     DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
