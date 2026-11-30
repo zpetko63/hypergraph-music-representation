@@ -1,5 +1,5 @@
 # ==============================================================================
-# 1. DATA (never committed; rebuild with data_extraction/00-05)
+# 1. DATA (never committed; rebuild with data_extraction/00-07)
 # ==============================================================================
 # All downloaded, extracted and generated data lives under data/
 data/
@@ -10,6 +10,8 @@ data/
 *.bz2
 *.parquet
 *.csv
+# Hand-edited config, not data: needed by data_extraction/05_genre_labels.py
+!data_extraction/subgenres.csv
 *.tsv
 *.feather
 *.h5
