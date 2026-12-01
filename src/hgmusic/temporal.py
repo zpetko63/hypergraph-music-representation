@@ -21,6 +21,11 @@ both fall inside the label window are not candidates; `repeat_task` reports
 what share of the window's new edges the candidates cover.
 
 All features for year t use albums released up to t only.
+
+Activity snapshots (for temporal clustering) are not cumulative: they link the
+artists who worked together in one year, or in a window of years:
+
+    g = T.activity_graph(1977, window=3, artists=temporal.network_artists())
 """
 import json
 import sys
@@ -42,6 +47,14 @@ RECENT_YEARS = 2  # window for "recent activity" features
 def available():
     return sorted(p.name for p in TEMPORAL_DIR.iterdir() if (p / "manifest.json").exists()) \
         if TEMPORAL_DIR.exists() else []
+
+
+def network_artists(view="rock_primary-detail_min2albums"):
+    """node_ids of the artists with at least one edge in a view (07): the artists
+    of the main collaboration network, used to filter activity snapshots."""
+    from . import load as _load
+    nodes = _load.view_nodes(view)
+    return set(nodes.loc[nodes["degree"] > 0, "node_id"])
 
 
 def load(name="rock_primary-detail"):
@@ -86,6 +99,62 @@ class TemporalData:
         e = self.snapshot_edges(t, min_albums)
         g = nx.Graph(year=t)
         g.add_edges_from(zip(e["u"], e["v"]))
+        return g
+
+    # ------------------------------------------------------------ activity snapshots
+    def activity_years(self, window=1):
+        """Years with a full window of data: year_min + window - 1 .. year_max."""
+        return list(range(self.year_min + window - 1, self.year_max + 1))
+
+    def activity_edges(self, year, window=1, artists=None, weight="albums"):
+        """Who worked with whom in a period, not cumulative (for temporal clustering).
+
+        Two artists are linked if they share an album released in
+        year - window + 1 .. year (credited on the same recording, as in 07/08).
+
+        artists: optional collection of node_ids to keep (both ends must be in it),
+                 e.g. network_artists() for the artists of the main rock view.
+        weight:  "albums" = albums shared in the window;
+                 "size"   = sum over shared albums of 1 / (artists on album - 1), so a
+                            30-artist album counts much less than a duo's album;
+                 None     = 1 for every edge.
+
+        Returns u, v (u < v), n_albums, weight.
+        """
+        if window < 1:
+            raise ValueError("window must be >= 1")
+        pa = self.pair_albums
+        pa = pa[(pa["year"] > year - window) & (pa["year"] <= year)]
+        if artists is not None:
+            keep = np.asarray(sorted(set(artists)))
+            pa = pa[np.isin(pa["u"], keep) & np.isin(pa["v"], keep)]
+        if weight not in ("albums", "size", None):
+            raise ValueError("weight must be 'albums', 'size' or None")
+        pa = pa.merge(self.albums[["album_idx", "n_artists"]], on="album_idx")
+        pa = pa.assign(size_w=1.0 / np.maximum(pa["n_artists"] - 1, 1))
+        e = (pa.groupby(["u", "v"])
+               .agg(n_albums=("album_idx", "size"), size_w=("size_w", "sum"))
+               .reset_index())
+        e["weight"] = {"albums": e["n_albums"].astype(float), "size": e["size_w"],
+                       None: 1.0}[weight]
+        return e.drop(columns="size_w")
+
+    def activity_graph(self, year, window=1, artists=None, weight="albums"):
+        """activity_edges() as an igraph.Graph for igraph / leidenalg.
+
+        Vertices are the artists with at least one edge; vertex attribute "id" is
+        the node_id (what leidenalg.find_partition_temporal matches across years),
+        edge attribute "weight" the edge weight.
+        """
+        import igraph as ig
+        e = self.activity_edges(year, window, artists, weight)
+        ids = np.unique(e[["u", "v"]].to_numpy())
+        index = pd.Series(np.arange(len(ids)), index=ids)
+        g = ig.Graph(n=len(ids),
+                     edges=list(zip(index[e["u"]].to_numpy(), index[e["v"]].to_numpy())))
+        g.vs["id"] = ids.tolist()
+        g.es["weight"] = e["weight"].tolist()
+        g["year"], g["window"] = year, window
         return g
 
     def new_edges(self, t, horizon=1, min_albums=MIN_ALBUMS):

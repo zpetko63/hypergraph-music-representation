@@ -174,3 +174,38 @@ def test_repeat_task_labels_and_features():
         T.repeat_task(T.year_max, horizon=1)
     with pytest.raises(ValueError):
         temporal.time_split([t - 1, t], t, horizon=1)
+
+
+@pytest.mark.skipif(not TEMPORAL, reason="no temporal tables (run 08_build_snapshots.py)")
+def test_activity_snapshots_add_up():
+    """Yearly activity snapshots partition the dated pair-album table."""
+    T = temporal.load(TEMPORAL[0])
+    years = T.activity_years(window=1)
+    assert years == list(range(T.year_min, T.year_max + 1))
+    total = sum(T.activity_edges(y)["n_albums"].sum() for y in years)
+    assert total == len(T.pair_albums)
+
+    y = years[len(years) // 2]
+    one = T.activity_edges(y)
+    three = T.activity_edges(y, window=3)
+    assert set(map(tuple, one[["u", "v"]].values)) <= set(map(tuple, three[["u", "v"]].values))
+    assert (one["u"] < one["v"]).all()
+    assert (T.activity_edges(y, weight="size")["weight"] <= one["n_albums"].values).all()
+    assert (T.activity_edges(y, weight=None)["weight"] == 1).all()
+
+    keep = set(one["u"].head(200))
+    sub = T.activity_edges(y, artists=keep)
+    assert set(sub["u"]) | set(sub["v"]) <= keep
+
+
+@pytest.mark.skipif(not TEMPORAL, reason="no temporal tables (run 08_build_snapshots.py)")
+def test_activity_graph_matches_edges():
+    T = temporal.load(TEMPORAL[0])
+    y = T.year_min + 10
+    e = T.activity_edges(y, window=2)
+    g = T.activity_graph(y, window=2)
+    assert g.ecount() == len(e)
+    assert g.vcount() == len(set(e["u"]) | set(e["v"]))
+    ids = g.vs["id"]
+    pairs = {tuple(sorted((ids[a], ids[b]))) for a, b in g.get_edgelist()}
+    assert pairs == set(map(tuple, e[["u", "v"]].values))

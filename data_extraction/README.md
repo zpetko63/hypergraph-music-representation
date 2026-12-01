@@ -18,8 +18,9 @@ MusicBrainz mirror
     -> 07_build_view.py          named, unweighted artist graphs + manifest
     -> 08_build_snapshots.py     dated pair tables for yearly snapshot networks
     -> src/hgmusic/load.py       loaders used by notebooks and models
-    -> src/hgmusic/temporal.py   snapshots, repeated-collaboration task, pair features
-    -> notebooks/01-05
+    -> src/hgmusic/temporal.py   snapshots, activity networks, repeated-collaboration task
+    -> src/hgmusic/clustering.py temporal clustering: scenes, eras, tracking, roles
+    -> notebooks/01-06
 ```
 
 The central representation is a **hypergraph**: each recording (or album) is a
@@ -293,6 +294,44 @@ each artist's activity. Extra node features such as temporal GDVs plug in throug
 (more in the first, history-poor years), covering 27-64% (usually 40-55%) of
 each year's new edges; the rest meet and repeat within the same year.
 
+**Activity networks** (`temporal.activity_edges` / `activity_graph`): unlike the
+cumulative snapshots, these link the artists who worked together *in* a year or a
+window of years (`window=3` covers t-2 .. t), optionally limited to the main rock
+network's artists (`temporal.network_artists()`). Edge weight is the number of
+shared albums (`weight="albums"`), a size-discounted version (`"size"`) or none.
+`activity_graph` returns an igraph graph with each artist's `node_id` as vertex
+attribute `id`. These are the input for temporal clustering.
+
+## Temporal clustering: `src/hgmusic/clustering.py`
+
+Used by notebook 06. A partition is a pandas Series `node_id -> community`.
+
+```python
+from hgmusic import temporal, clustering as cl
+
+T = temporal.load()
+A = temporal.network_artists()
+years = T.activity_years(window=3)
+G = cl.year_graphs(T, years, window=3, artists=A)          # {year: igraph.Graph}
+P = cl.cluster_years(T, years, window=3, graphs=G)         # {year: partition}, Louvain
+S = cl.year_similarity(P)                                  # year x year AMI
+eras = cl.find_eras(S, n_eras=5)                           # year -> era (contiguous)
+```
+
+| Function | What it does |
+|---|---|
+| `cluster_graph`, `cluster_years` | Walktrap, Louvain, Infomap or Leiden on one graph / every year |
+| `temporal_leiden` | multilayer modularity over all years at once (Mucha et al. 2010), each artist's copies in consecutive years coupled with `interslice_weight` |
+| `rewired`, `year_graphs(null=True)` | degree-preserving randomized networks (null model) |
+| `partition_similarity`, `year_similarity` | AMI (default), NMI or ARI on the artists present in both partitions |
+| `find_eras`, `era_segments`, `era_quality` | exact optimal split of the years into contiguous eras of at least `min_length` years, and how well each number of eras fits |
+| `track_communities` | Jaccard matching of communities between two partitions, with continue / split / merge / birth / death events |
+| `artist_subgenres`, `label_communities` | each artist's main subgenre; hypergeometric enrichment of subgenres per community with Benjamini-Hochberg q values |
+| `artist_roles` | within-community z-score, participation coefficient P and Guimera-Amaral role (provincial, connector or kinless hub; peripheral, connector, kinless non-hub) |
+
+On the 3-year rock windows Louvain and Leiden take about 1 s for all years,
+Walktrap and Infomap 20-30 s, and `temporal_leiden` about 40 s.
+
 ## Loading the data: `src/hgmusic/load.py`
 
 Notebooks and models load everything through these functions, so filters are
@@ -346,6 +385,14 @@ release_group_tag + tag + genre                -> album genre labels
   the repeated-collaboration task year by year, time-based splits, heuristic
   scores, logistic regression and gradient boosting by feature group, feature
   importance, and the node-feature hook for temporal GDVs.
+- [`06_temporal_clustering.ipynb`](../notebooks/06_temporal_clustering.ipynb):
+  activity networks per 3-year window; four community-detection methods against
+  randomized networks; how fast scene structure drifts; five data-placed eras;
+  scene maps, subgenre composition and scene flows between eras (also saved as
+  `notebooks/figures/06_scene_flows.html`); subgenre enrichment per scene;
+  provincial, connector and kinless hubs per era; and robustness checks (seeds,
+  Leiden, temporal Leiden). Settings (`WINDOW`, `METHOD`, `N_ERAS`, `MIN_SCENE`) are
+  in the first code cell.
 
 ## Recommended workflow
 
@@ -354,7 +401,7 @@ release_group_tag + tag + genre                -> album genre labels
 3. Run script 05 and review the class counts; edit `subgenres.csv` if needed.
 4. Run scripts 06 and 07 (one or more views), and 08 for snapshots.
 5. Run `python -m pytest tests` to check the outputs.
-6. Explore with notebooks 01–05.
+6. Explore with notebooks 01–06.
 7. Compare views (sources, `--min-albums`, rock filter) before drawing conclusions.
 
 ## Interpretation cautions
@@ -371,6 +418,9 @@ release_group_tag + tag + genre                -> album genre labels
   tracks add recordings to the album hyperedge.
 - Genre tags are user-contributed and favour well-known albums; about 20% of
   pilot albums have no genre tag at all.
+- Reissue work is credited on the original recordings (for example remixes made
+  decades later), so some artists appear active years before they were. This
+  matters most for the temporal analyses.
 - A missing composer credit does not mean the work has no writer; the
   recording-work or artist-work relationship may simply be missing in
   MusicBrainz.
