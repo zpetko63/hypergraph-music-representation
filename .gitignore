@@ -1,5 +1,5 @@
 # ==============================================================================
-# 1. DATA (never committed; rebuild with data_extraction/00-07)
+# 1. DATA (never committed; rebuild with data_extraction/00-08)
 # ==============================================================================
 # All downloaded, extracted and generated data lives under data/
 data/

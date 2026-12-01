@@ -21,9 +21,10 @@ PARQUET_DIR = DATA_DIR / "parquet"       # selected tables converted to Parquet
 PROCESSED_DIR = DATA_DIR / "processed"   # pilot, incidence and label outputs
 HYPERGRAPH_DIR = PROCESSED_DIR / "hypergraph"  # base tables with fixed integer IDs
 VIEWS_DIR = PROCESSED_DIR / "views"            # one folder per projected artist graph
+TEMPORAL_DIR = PROCESSED_DIR / "temporal"      # dated pair/artist tables for snapshots (08)
 
 # Pilot definition (used by 02_extract_pilot.py and 04_build_incidence.py)
-YEAR_MIN, YEAR_MAX = 1970, 1979
+YEAR_MIN, YEAR_MAX = 1965, 1989
 VARIOUS_ARTISTS = "89ad4ac3-39f7-470e-963a-56509c546377"
 # Placeholder artists removed by 04_build_incidence.py (matched on lower-case name)
 PLACEHOLDER_NAMES = [

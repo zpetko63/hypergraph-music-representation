@@ -1,7 +1,9 @@
-# 1970s Rock Music Credits Hypergraph (`hypergraph-music-representation`)
+# Rock Music Credits Hypergraph, 1965-1989 (`hypergraph-music-representation`)
 
 ## Overview
-This repository contains a graph and hypergraph learning framework built on `PyTorch Geometric` to model 1970s US/UK rock recording sessions.
+This repository contains a graph and hypergraph learning framework built on `PyTorch Geometric` to model rock recording sessions from MusicBrainz. The data covers albums first released 1965-1989: the 1970s are the focus, and the five years on each side give the yearly snapshot networks history before 1970 and outcomes after 1979.
+
+**Current task (midterm update):** predict *successful* collaborations, i.e. pairs of artists who work together on a second album, from yearly snapshot networks (`src/hgmusic/temporal.py`, notebook 05).
 
 Instead of reducing multi-person recording sessions into pairwise cliques, this project models track-level credit lists from MusicBrainz and Discogs as hyperedges over credited musicians, producers, and songwriters. The platform provides a modular data pipeline and experimental scaffold for graph-based machine learning across four primary applications:
 
@@ -17,8 +19,9 @@ Instead of reducing multi-person recording sessions into pairwise cliques, this 
 │   ├── config.py       # Shared paths and settings (data location, years, sources, seed, DuckDB limits)
 │   ├── subgenres.csv   # Rock genre tags -> subgenre classes (edit to change the classes)
 │   └── README.md       # Step-by-step guide to scripts 00-07
-├── src/hgmusic/        # Loaders for the hypergraph, labels and graph views (models will go here)
-├── notebooks/          # 01 pilot data, 02 network view, 03 rock network and labels, 04 network in detail
+├── src/hgmusic/        # Loaders (load.py) and yearly snapshots + link-prediction task (temporal.py)
+├── notebooks/          # 01 pilot data, 02 network view, 03 rock network and labels, 04 network in detail,
+│                       # 05 link-prediction baselines
 ├── tests/              # Consistency checks on the pipeline outputs (skipped if data is missing)
 ├── docs/               # Project proposal
 ├── data/               # NOT in git: dumps, Parquet tables and processed outputs (created by the pipeline)
@@ -44,6 +47,7 @@ python data_extraction/04_build_incidence.py
 python data_extraction/05_genre_labels.py
 python data_extraction/06_build_hypergraph.py
 python data_extraction/07_build_view.py --rock-only    # main view; see the guide for others
+python data_extraction/08_build_snapshots.py --rock-only    # dated pairs for yearly snapshots
 
 python -m pytest tests
 ```
@@ -62,13 +66,15 @@ Settings, via environment variables:
 
 **Dump version.** MusicBrainz only keeps the latest few full exports online, so a fresh run downloads the newest dump and counts will differ slightly from earlier results. The downloaded dump ID is written to `data/raw/DUMP_ID`. Results in the notebooks so far come from the dump dated 2026-10-28 (replication sequence 190070, schema 31).
 
+**Time window.** `YEAR_MIN`/`YEAR_MAX` in `data_extraction/config.py` set the years (1965-1989 since 2026-11-30: the 1970s plus five buffer years on each side, so yearly snapshots have history before 1970 and labels after 1979). All notebooks were re-run on 1965-1989 on 2026-11-30. The earlier 1970-1979 outputs are kept in `data/processed_1970-1979/` (swap that folder back in as `data/processed/` to use them); git history has the notebooks as they were on that data.
+
 See [`data_extraction/README.md`](data_extraction/README.md) for what each script does and its outputs.
 
 ## Roadmap
 
 Possible next extensions to the MusicBrainz pilot:
 
-- Compare 1970s US and UK coverage.
+- Compare US and UK coverage.
 - Test artist communities by recording, album, release, or decade.
 - Distinguish performer, producer, songwriter, and instrumental roles.
 - Add band membership (`l_artist_artist`) without expanding group credits into all members by default.

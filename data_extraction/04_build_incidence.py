@@ -1,4 +1,4 @@
-"""Build incidence tables (who is credited on what) for the 1970s pilot.
+"""Build incidence tables (who is credited on what) for the pilot (YEAR_MIN-YEAR_MAX).
 
 Run after 01_convert_to_parquet.py and 02_extract_pilot.py have finished:
 

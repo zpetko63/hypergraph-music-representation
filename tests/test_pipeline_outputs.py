@@ -128,3 +128,49 @@ def test_view_edges_match_incidence(name, tables):
         shared = recs_u & recs_v
         assert len(shared) == edge.n_recordings
         assert ra.loc[ra["recording_idx"].isin(shared), "album_idx"].nunique() == edge.n_albums
+
+
+# ---------------------------------------------------------------- temporal (08)
+from hgmusic import temporal  # noqa: E402
+
+TEMPORAL = temporal.available()
+
+
+@pytest.mark.skipif(not TEMPORAL, reason="no temporal tables (run 08_build_snapshots.py)")
+@pytest.mark.parametrize("name", TEMPORAL)
+def test_temporal_final_snapshot_matches_view(name):
+    """With matching options, the last snapshot equals the view built by 07."""
+    T = temporal.load(name)
+    opts = T.manifest["options"]
+    matches = [v for v in VIEWS if load.manifest(v)["options"] ==
+               {**opts, "min_albums": temporal.MIN_ALBUMS, "min_degree": 0}]
+    if not matches:
+        pytest.skip("no view with the same options")
+    final = T.snapshot_edges(T.year_max)
+    view = load.view_edges(matches[0])
+    merged = final.merge(view, on=["u", "v"], suffixes=("", "_view"))
+    assert len(final) == len(view) == len(merged)
+    assert (merged["n_albums"] == merged["n_albums_view"]).all()
+
+
+@pytest.mark.skipif(not TEMPORAL, reason="no temporal tables (run 08_build_snapshots.py)")
+def test_repeat_task_labels_and_features():
+    T = temporal.load(TEMPORAL[0])
+    t = T.year_max - 2
+    pairs = T.repeat_task(t, horizon=1)
+    state = T.pair_state(t).set_index(["u", "v"])["n_albums"]
+    later = T.pair_state(t + 1).set_index(["u", "v"])["n_albums"]
+    idx = pd.MultiIndex.from_frame(pairs[["u", "v"]])
+    assert (state.reindex(idx) == 1).all(), "candidates must share exactly one album"
+    assert ((later.reindex(idx) >= 2).astype(int).to_numpy() == pairs["label"].to_numpy()).all()
+
+    sample = pairs.sample(min(2000, len(pairs)), random_state=0)
+    X = T.pair_features(t, sample)
+    X_swapped = T.pair_features(t, sample.rename(columns={"u": "v", "v": "u"}))
+    pd.testing.assert_frame_equal(X, X_swapped)          # order of u, v does not matter
+    assert (X["G_dist"] >= 2).all()                      # candidates are not yet edges
+    assert X.notna().all().all()
+    with pytest.raises(ValueError):
+        T.repeat_task(T.year_max, horizon=1)
+    with pytest.raises(ValueError):
+        temporal.time_split([t - 1, t], t, horizon=1)

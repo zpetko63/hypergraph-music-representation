@@ -1,6 +1,6 @@
-# MusicBrainz 1970s Credit Network: Pipeline Guide
+# MusicBrainz Credit Network (1965-1989): Pipeline Guide
 
-This folder converts a MusicBrainz PostgreSQL dump into a reproducible 1970s
+This folder converts a MusicBrainz PostgreSQL dump into a reproducible
 artist-credit hypergraph with rock subgenre labels, then builds unweighted
 artist collaboration graphs ("views") from it.
 
@@ -10,14 +10,16 @@ artist collaboration graphs ("views") from it.
 MusicBrainz mirror
     -> 00_download_dump.py       raw dump (core + derived tag/genre tables)
     -> 01_convert_to_parquet.py  selected tables as Parquet
-    -> 02_extract_pilot.py       1970s pilot recordings and recording credits
+    -> 02_extract_pilot.py       pilot recordings (YEAR_MIN-YEAR_MAX) and their credits
     -> 03_coverage_audit.py      recording-credit coverage statistics
     -> 04_build_incidence.py     recording/album incidence + recording->album map
     -> 05_genre_labels.py        album genre tags, rock flag, subgenre, splits
     -> 06_build_hypergraph.py    base tables with fixed integer IDs (nothing filtered)
     -> 07_build_view.py          named, unweighted artist graphs + manifest
+    -> 08_build_snapshots.py     dated pair tables for yearly snapshot networks
     -> src/hgmusic/load.py       loaders used by notebooks and models
-    -> notebooks/01, 02, 03
+    -> src/hgmusic/temporal.py   snapshots, repeated-collaboration task, pair features
+    -> notebooks/01-05
 ```
 
 The central representation is a **hypergraph**: each recording (or album) is a
@@ -39,6 +41,7 @@ data/
         album_labels.parquet                                           (05)
         hypergraph/   artists, albums, recordings, incidence_*, recording_album, manifest  (06)
         views/<name>/ edges, nodes, manifest                                              (07)
+        temporal/<name>/ pair_albums, artist_albums, albums, manifest                    (08)
 ```
 
 ## Script 0: `00_download_dump.py`
@@ -79,7 +82,9 @@ python data_extraction/01_convert_to_parquet.py
 
 ## Script 2: `02_extract_pilot.py`
 
-Selects release groups first released from 1970 through 1979, while keeping
+Selects release groups first released from `YEAR_MIN` through `YEAR_MAX`
+(1965-1989 by default: the 1970s plus five buffer years on each side, so
+snapshot networks have history before 1970 and labels after 1979), while keeping
 Album, Single, and EP primary types and excluding Live, Remix, Compilation,
 Demo, and DJ-mix secondary types. It maps recordings through:
 
@@ -115,7 +120,7 @@ python data_extraction/03_coverage_audit.py
 This checks credit completeness before interpreting the network. It only
 audits recording-level relationships (`l_artist_recording`), so read it
 together with the primary-artist credits and the expanded sources added by
-script 04. Combine it with spot checks of known 1970s releases, because
+script 04. Combine it with spot checks of well-known releases, because
 aggregate coverage can hide missing personnel or uneven role coverage.
 
 ## Script 4: `04_build_incidence.py`
@@ -162,7 +167,7 @@ official MusicBrainz genres, with a positive vote count):
   such as plain `rock` or `classic rock`, count as rock but give no class.
   Edit this file to change the classes; it is the documented definition.
 - **Main class:** the class with the most tag votes. All classes are kept in
-  `subgenres` for multi-label work (about 29% of labelled albums have several).
+  `subgenres` for multi-label work (about 24% of labelled albums have several).
 - **Fallback:** albums with no genre tags use their main artists' tags
   (`label_source = 'artist'`). These count for the rock scope only.
 - **Splits:** train/val/test (70/15/15), stratified by main class and fixed by
@@ -177,8 +182,8 @@ is_rock, subgenres, subgenre, split`).
 python data_extraction/05_genre_labels.py
 ```
 
-On the 2026-10-28 dump: 80,503 albums, 24,243 rock, 18,860 with a subgenre,
-16,591 in train/val/test.
+On the 2026-10-28 dump (1965-1989): 241,366 albums, 76,065 rock, 58,916 with a
+subgenre, 50,355 in train/val/test. (1970-1979 only: 80,503 albums, 24,243 rock.)
 
 ## Script 6: `06_build_hypergraph.py`
 
@@ -242,11 +247,51 @@ python data_extraction/07_build_view.py --name full_binary --min-albums 1 --sour
 
 | View | Artists with edges | Edges |
 |---|---|---|
-| `rock_primary-detail_min2albums` | 6,981 | 39,209 |
-| `all_primary-detail_min2albums` | 15,846 | 88,655 |
-| `full_binary` | 59,223 | 779,943 |
+| `rock_primary-detail_min2albums` | 18,715 | 135,240 |
+| `all_primary-detail_min2albums` | 41,824 | 293,486 |
+| `full_binary` | 141,887 | 2,115,383 |
 
-(2026-10-28 dump.)
+(2026-10-28 dump, 1965-1989. For 1970-1979 only, the rock view had 6,981 artists
+with edges and 39,209 edges.)
+
+## Script 8: `08_build_snapshots.py`
+
+Keeps every (artist pair, album) co-credit with the album's year, using the same
+rule as script 07 (both credited on the same recording of the album). From it,
+`src/hgmusic/temporal.py` rebuilds the network at the end of any year: snapshot
+G_t links a pair once they share 2+ albums released up to year t. With the same
+options, the pairs with 2+ albums in total are exactly the matching view's edges.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--sources` | `primary detail` | Credit types that create co-membership |
+| `--rock-only` | off | Keep only recordings on albums with `is_rock = TRUE` |
+| `--name` | built from the options | Output folder under `data/processed/temporal/` |
+
+Outputs in `data/processed/temporal/<name>/`:
+
+| File | Contents |
+|---|---|
+| `pair_albums.parquet` | `u`, `v` (`u < v`), `album_idx`, `year` |
+| `artist_albums.parquet` | `node_id`, `album_idx`, `year` |
+| `albums.parquet` | `album_idx`, `year`, `n_artists` |
+| `manifest.json` | options, years, counts, dump version, git commit |
+
+```powershell
+python data_extraction/08_build_snapshots.py --rock-only    # -> temporal/rock_primary-detail
+```
+
+**Prediction task** (`temporal.repeat_task`): at year t the candidates are pairs
+that have shared exactly one album (a first collaboration); the label is 1 if
+they share another within the next `horizon` years. Features
+(`temporal.pair_features`) use albums up to t only: common neighbours, Jaccard,
+Adamic-Adar, resource allocation, preferential attachment and degrees in G_t and
+in the co-credit graph, shortest path in G_t (capped at 4), pair history, and
+each artist's activity. Extra node features such as temporal GDVs plug in through
+`node_features`. On the 1965-1989 rock scope with horizon 1 there are
+2.6k-299k candidates per year (they accumulate), 1-4% positive from 1968 on
+(more in the first, history-poor years), covering 27-64% (usually 40-55%) of
+each year's new edges; the rest meet and repeat within the same year.
 
 ## Loading the data: `src/hgmusic/load.py`
 
@@ -284,28 +329,32 @@ release_group_tag + tag + genre                -> album genre labels
 ## Notebooks
 
 - [`01_data_exploration.ipynb`](../notebooks/01_data_exploration.ipynb): what
-  is in the 1970s pilot and how complete its recording credits are.
+  is in the pilot and how complete its recording credits are.
 - [`02_network_exploration.ipynb`](../notebooks/02_network_exploration.ipynb):
   size, components, shared-album distribution, degree and PageRank of one view
   (set `VIEW` at the top).
 - [`03_rock_network.ipynb`](../notebooks/03_rock_network.ipynb): what the rock
   filter keeps, subgenre classes and splits, whether connected artists share a
-  subgenre (72% of rock-view edges do, against 17% for random pairs), and spot
+  subgenre (72% of rock-view edges do, against 22% for random pairs), and spot
   checks of known albums.
 - [`04_network_detail.ipynb`](../notebooks/04_network_detail.ipynb): a deeper
   look at one view: scope funnel and view comparison, who gets connected,
   edge attributes, clustering and distances, Louvain communities against
   subgenres, bridge figures (betweenness and collaborator subgenre diversity),
   timing, what the pairwise projection loses, and an ego network.
+- [`05_link_prediction_baselines.ipynb`](../notebooks/05_link_prediction_baselines.ipynb):
+  the repeated-collaboration task year by year, time-based splits, heuristic
+  scores, logistic regression and gradient boosting by feature group, feature
+  importance, and the node-feature hook for temporal GDVs.
 
 ## Recommended workflow
 
 1. Run script 00 to download the dump.
 2. Run scripts 01–04 and check the coverage and incidence reports.
 3. Run script 05 and review the class counts; edit `subgenres.csv` if needed.
-4. Run scripts 06 and 07 (one or more views).
+4. Run scripts 06 and 07 (one or more views), and 08 for snapshots.
 5. Run `python -m pytest tests` to check the outputs.
-6. Explore with notebooks 01–03.
+6. Explore with notebooks 01–05.
 7. Compare views (sources, `--min-albums`, rock filter) before drawing conclusions.
 
 ## Interpretation cautions
@@ -320,7 +369,7 @@ release_group_tag + tag + genre                -> album genre labels
   credits.
 - An album (release group) includes all its editions, so reissues with bonus
   tracks add recordings to the album hyperedge.
-- Genre tags are user-contributed and favour well-known albums; about 19% of
+- Genre tags are user-contributed and favour well-known albums; about 20% of
   pilot albums have no genre tag at all.
 - A missing composer credit does not mean the work has no writer; the
   recording-work or artist-work relationship may simply be missing in

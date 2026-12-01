@@ -1,4 +1,4 @@
-"""Extract the 1970s studio-release pilot (artist -> recording credits)."""
+"""Extract the studio-release pilot, YEAR_MIN-YEAR_MAX in config.py (artist -> recording credits)."""
 import os
 
 # YEAR_MIN/YEAR_MAX live in config.py: widen or remove them for the full dataset

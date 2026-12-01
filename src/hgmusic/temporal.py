@@ -1,0 +1,238 @@
+"""Yearly snapshot networks and the repeated-collaboration prediction task.
+
+Built on the tables from data_extraction/08_build_snapshots.py:
+
+    import sys; sys.path.insert(0, "src")
+    from hgmusic import temporal
+
+    T = temporal.load("rock_primary-detail")
+    G = T.snapshot(1975)                         # networkx graph at the end of 1975
+    pairs = T.repeat_task(1975, horizon=1)       # u, v, label
+    X = T.pair_features(1975, pairs)             # one row per pair, data up to 1975 only
+
+Snapshot G_t links two artists once they share >= 2 albums released up to year t
+(the "successful collaboration" edge). Snapshots are cumulative.
+
+Repeat task at year t: the candidates are the pairs that have shared exactly one
+album by the end of t (a first collaboration). The label is 1 if they share
+another album in years t+1 .. t+horizon, i.e. the pair becomes an edge. Only
+pairs that already met can be scored, so pairs whose first and second albums
+both fall inside the label window are not candidates; `repeat_task` reports
+what share of the window's new edges the candidates cover.
+
+All features for year t use albums released up to t only.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import scipy.sparse as sp
+
+_REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(_REPO / "data_extraction"))
+import config  # noqa: E402
+
+TEMPORAL_DIR = config.TEMPORAL_DIR
+MIN_ALBUMS = 2   # albums a pair must share to count as a successful collaboration
+RECENT_YEARS = 2  # window for "recent activity" features
+
+
+def available():
+    return sorted(p.name for p in TEMPORAL_DIR.iterdir() if (p / "manifest.json").exists()) \
+        if TEMPORAL_DIR.exists() else []
+
+
+def load(name="rock_primary-detail"):
+    path = TEMPORAL_DIR / name
+    if not (path / "manifest.json").exists():
+        raise FileNotFoundError(f"{path} not found. Run data_extraction/08_build_snapshots.py "
+                                f"(available: {available()}).")
+    return TemporalData(path)
+
+
+class TemporalData:
+    def __init__(self, path):
+        self.path = Path(path)
+        with open(self.path / "manifest.json") as f:
+            self.manifest = json.load(f)
+        self.pair_albums = pd.read_parquet(self.path / "pair_albums.parquet")
+        self.artist_albums = pd.read_parquet(self.path / "artist_albums.parquet")
+        self.albums = pd.read_parquet(self.path / "albums.parquet")
+        self.year_min = int(self.albums["year"].min())
+        self.year_max = int(self.albums["year"].max())
+        self.n_nodes = int(self.artist_albums["node_id"].max()) + 1
+
+    # ------------------------------------------------------------ snapshots
+    def pair_state(self, t):
+        """Every pair that has co-credited by the end of year t:
+        u, v, n_albums, first_year, last_year, min_album_size."""
+        pa = self.pair_albums[self.pair_albums["year"] <= t]
+        pa = pa.merge(self.albums[["album_idx", "n_artists"]], on="album_idx")
+        return (pa.groupby(["u", "v"])
+                  .agg(n_albums=("album_idx", "size"), first_year=("year", "min"),
+                       last_year=("year", "max"), min_album_size=("n_artists", "min"))
+                  .reset_index())
+
+    def snapshot_edges(self, t, min_albums=MIN_ALBUMS):
+        """Edges (u, v, n_albums, first_year, last_year) of G_t."""
+        s = self.pair_state(t)
+        return s[s["n_albums"] >= min_albums].drop(columns="min_album_size").reset_index(drop=True)
+
+    def snapshot(self, t, min_albums=MIN_ALBUMS):
+        """G_t as an unweighted networkx.Graph (artists with no edge are left out)."""
+        import networkx as nx
+        e = self.snapshot_edges(t, min_albums)
+        g = nx.Graph(year=t)
+        g.add_edges_from(zip(e["u"], e["v"]))
+        return g
+
+    def new_edges(self, t, horizon=1, min_albums=MIN_ALBUMS):
+        """Pairs that become edges in years t+1 .. t+horizon."""
+        before = self.pair_state(t)
+        after = self.pair_state(t + horizon)
+        old = before.loc[before["n_albums"] >= min_albums, ["u", "v"]]
+        new = after.loc[after["n_albums"] >= min_albums, ["u", "v"]]
+        return new.merge(old, how="left", indicator=True).query("_merge == 'left_only'") \
+                  .drop(columns="_merge").reset_index(drop=True)
+
+    # ------------------------------------------------------------ task
+    def repeat_task(self, t, horizon=1, min_albums=MIN_ALBUMS):
+        """Candidates at year t (pairs one album short of an edge) and their labels.
+
+        Returns u, v, label. `.attrs` holds the year, horizon and coverage counts.
+        """
+        if t + horizon > self.year_max:
+            raise ValueError(f"labels for t={t}, horizon={horizon} need data after "
+                             f"{self.year_max}")
+        state = self.pair_state(t)
+        cand = state.loc[state["n_albums"] == min_albums - 1, ["u", "v"]]
+        new = self.new_edges(t, horizon, min_albums)
+        new["label"] = 1
+        out = cand.merge(new, on=["u", "v"], how="left")
+        out["label"] = out["label"].fillna(0).astype(np.int8)
+        out = out.reset_index(drop=True)
+        out.attrs = {"year": t, "horizon": horizon, "candidates": len(out),
+                     "positives": int(out["label"].sum()), "new_edges": len(new),
+                     "coverage": float(out["label"].sum() / max(1, len(new)))}
+        return out
+
+    # ------------------------------------------------------------ features
+    def _adjacency(self, pairs):
+        n = self.n_nodes
+        a = sp.coo_matrix((np.ones(len(pairs)), (pairs["u"].to_numpy(), pairs["v"].to_numpy())),
+                          shape=(n, n))
+        return (a + a.T).tocsr()
+
+    def node_activity(self, t):
+        """Per-artist career features from albums released up to t."""
+        aa = self.artist_albums[self.artist_albums["year"] <= t]
+        act = aa.groupby("node_id").agg(albums=("album_idx", "size"),
+                                        first=("year", "min"), last=("year", "max"))
+        recent = aa[aa["year"] > t - RECENT_YEARS].groupby("node_id").size()
+        out = pd.DataFrame(index=act.index)
+        out["albums"] = act["albums"]
+        out["recent_albums"] = recent.reindex(act.index, fill_value=0)
+        out["career_years"] = t - act["first"]
+        out["idle_years"] = t - act["last"]
+        return out
+
+    def pair_features(self, t, pairs, node_features=None):
+        """Feature table for (u, v) pairs at year t, symmetric in u and v.
+
+        G = snapshot graph (2+ shared albums), C = co-credit graph (1+ album).
+        node_features: optional DataFrame indexed by node_id (e.g. temporal GDVs);
+        each column f is added as f_sum and f_absdiff.
+        """
+        u = pairs["u"].to_numpy()
+        v = pairs["v"].to_numpy()
+        state = self.pair_state(t)
+        X = pd.DataFrame(index=pairs.index)
+
+        for name, min_alb in (("G", MIN_ALBUMS), ("C", 1)):
+            A = self._adjacency(state[state["n_albums"] >= min_alb])
+            deg = np.asarray(A.sum(axis=1)).ravel()
+            Au, Av = A[u], A[v]
+            cn = np.asarray(Au.multiply(Av).sum(axis=1)).ravel()
+            with np.errstate(divide="ignore"):
+                inv_log = np.where(deg > 1, 1 / np.log(np.maximum(deg, 2)), 0.0)
+                inv_deg = np.where(deg > 0, 1 / np.maximum(deg, 1), 0.0)
+            X[f"{name}_common"] = cn
+            X[f"{name}_jaccard"] = cn / np.maximum(deg[u] + deg[v] - cn, 1)
+            X[f"{name}_adamic_adar"] = np.asarray(Au.multiply(Av @ sp.diags(inv_log)).sum(axis=1)).ravel()
+            X[f"{name}_resource_alloc"] = np.asarray(Au.multiply(Av @ sp.diags(inv_deg)).sum(axis=1)).ravel()
+            X[f"{name}_deg_min"] = np.minimum(deg[u], deg[v])
+            X[f"{name}_deg_max"] = np.maximum(deg[u], deg[v])
+            X[f"{name}_pref_attach"] = deg[u] * deg[v]
+            if name == "G":
+                # shortest path in G_t, capped: 1, 2, 3, or 4 (= 4+ or unreachable)
+                A2 = (A @ A).astype(bool).astype(np.float64)
+                three = np.asarray(A2[u].multiply(Av).sum(axis=1)).ravel() > 0
+                direct = np.asarray(Au[np.arange(len(u)), v]).ravel() > 0
+                X["G_dist"] = np.select([direct, cn > 0, three], [1, 2, 3], default=4)
+
+        key = pd.DataFrame({"u": np.minimum(u, v), "v": np.maximum(u, v)})  # stored as u < v
+        hist = key.merge(state, on=["u", "v"], how="left")
+        X["shared_albums"] = hist["n_albums"].fillna(0).to_numpy()
+        X["years_since_first"] = (t - hist["first_year"]).fillna(-1).to_numpy()
+        X["years_since_last"] = (t - hist["last_year"]).fillna(-1).to_numpy()
+        X["shared_album_size"] = hist["min_album_size"].fillna(0).to_numpy()
+
+        act = self.node_activity(t)
+        for col in act.columns:
+            au = act[col].reindex(u).fillna(0).to_numpy()
+            av = act[col].reindex(v).fillna(0).to_numpy()
+            X[f"{col}_min"] = np.minimum(au, av)
+            X[f"{col}_max"] = np.maximum(au, av)
+
+        if node_features is not None:
+            for col in node_features.columns:
+                fu = node_features[col].reindex(u).fillna(0).to_numpy()
+                fv = node_features[col].reindex(v).fillna(0).to_numpy()
+                X[f"{col}_sum"] = fu + fv
+                X[f"{col}_absdiff"] = np.abs(fu - fv)
+        return X
+
+    # ------------------------------------------------------------ datasets
+    def dataset(self, years, horizon=1, node_features=None):
+        """Stack repeat_task + pair_features over several years.
+
+        node_features: None, a DataFrame, or a function year -> DataFrame (so
+        features such as GDVs can be computed from data up to that year).
+        Returns (X, y, info) where info has u, v, year.
+        """
+        Xs, ys, infos = [], [], []
+        for t in years:
+            pairs = self.repeat_task(t, horizon)
+            nf = node_features(t) if callable(node_features) else node_features
+            Xs.append(self.pair_features(t, pairs, nf))
+            ys.append(pairs["label"].to_numpy())
+            infos.append(pairs[["u", "v"]].assign(year=t))
+        return (pd.concat(Xs, ignore_index=True), np.concatenate(ys),
+                pd.concat(infos, ignore_index=True))
+
+
+def time_split(train_years, test_year, horizon=1):
+    """Check that no training label comes from a year after the test year t
+    (training labels end at t_train + horizon, which must be <= test_year)."""
+    train_years = list(train_years)
+    if max(train_years) + horizon > test_year:
+        raise ValueError(f"train year {max(train_years)} + horizon {horizon} overlaps the "
+                         f"test year {test_year}: use train years <= {test_year - horizon}")
+    return train_years, test_year
+
+
+def evaluate(y, score, ks=(100, 500)):
+    """AUPR (and lift over the base rate), AUROC and precision@k."""
+    from sklearn.metrics import average_precision_score, roc_auc_score
+    y = np.asarray(y)
+    score = np.asarray(score, dtype=float)
+    base = y.mean()
+    ap = average_precision_score(y, score)
+    out = {"base_rate": base, "aupr": ap, "aupr_lift": ap / base if base else np.nan,
+           "auroc": roc_auc_score(y, score)}
+    order = np.argsort(-score, kind="stable")
+    for k in ks:
+        out[f"p@{k}"] = y[order[:k]].mean()
+    return out
