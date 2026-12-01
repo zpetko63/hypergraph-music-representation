@@ -36,7 +36,7 @@ METHODS = ("walktrap", "louvain", "infomap", "leiden")
 
 
 # ---------------------------------------------------------------- single graphs
-def cluster_graph(g, method="walktrap", weights="weight", seed=0):
+def cluster_graph(g, method="louvain", weights="weight", seed=0):
     """Partition one igraph.Graph (vertex attribute "id" = node_id)."""
     import igraph as ig  # noqa: F401  (python-igraph must be installed)
     w = weights if weights in g.es.attributes() else None
@@ -86,7 +86,7 @@ def year_graphs(T, years, window=1, artists=None, weight="albums", null=False, s
     return graphs
 
 
-def cluster_years(T, years, window=1, artists=None, weight="albums", method="walktrap",
+def cluster_years(T, years, window=1, artists=None, weight="albums", method="louvain",
                   seed=0, graphs=None):
     """Cluster every year's activity network independently: {year: partition}."""
     graphs = graphs or year_graphs(T, years, window, artists, weight)
