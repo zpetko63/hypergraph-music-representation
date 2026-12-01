@@ -17,6 +17,7 @@ MusicBrainz mirror
     -> 06_build_hypergraph.py    base tables with fixed integer IDs (nothing filtered)
     -> 07_build_view.py          named, unweighted artist graphs + manifest
     -> 08_build_snapshots.py     dated pair tables for yearly snapshot networks
+    -> 09_build_dynamic_gdvs.py  dynamic GDVs per cutoff year (dynamic_graphlets/ counter)
     -> src/hgmusic/load.py       loaders used by notebooks and models
     -> src/hgmusic/temporal.py   snapshots, activity networks, repeated-collaboration task
     -> src/hgmusic/clustering.py temporal clustering: scenes, eras, tracking, roles
@@ -301,6 +302,57 @@ network's artists (`temporal.network_artists()`). Edge weight is the number of
 shared albums (`weight="albums"`), a size-discounted version (`"size"`) or none.
 `activity_graph` returns an igraph graph with each artist's `node_id` as vertex
 attribute `id`. These are the input for temporal clustering.
+
+## Script 9: `09_build_dynamic_gdvs.py`
+
+Computes dynamic graphlet degree vectors (dynamic GDVs, also called temporal
+GDVs) with the research counter in `dynamic_graphlets/`
+(`src/count_tmp_graphlets.cpp`). The counter's code is not modified. The
+translation and parsing live in `src/hgmusic/dgdv.py`.
+
+- **Snapshots** (accumulating): an edge is a pair with 2+ shared albums. It
+  appears in the snapshot where the pair reaches 2 albums and stays in every
+  later snapshot. Each snapshot covers `--window` years.
+- **One GDV table per cutoff year t**: the snapshots end at t (`[t-w+1, t]`,
+  `[t-2w+1, t-w]`, … back to 1965; the oldest bin may be shorter), so the
+  last snapshot is exactly G_t and the GDVs use albums up to t only.
+- **Counter input**: one file per snapshot with a `u<TAB>v` line per edge;
+  the file order gives the time. Every line is an *event*. Events chain into a
+  graphlet when they touch and come 1..`delta_t` snapshots apart, so edges in
+  the same snapshot never chain.
+- **Build**: the counter is compiled on first use into
+  `dynamic_graphlets/build/` (single-threaded; the OpenMP build has unguarded
+  shared maps). The shipped binary is Linux-only. `compat/gnu_getopt.h` is
+  force-included at compile time: it adds the missing `<unistd.h>` and makes
+  macOS `getopt` skip the positional arguments like GNU `getopt`. Without it,
+  `-g`/`-t` are silently ignored.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--window` | 1 | Years per snapshot |
+| `--k` / `--n` | 3 / 3 | Max events / nodes per graphlet (needs `vector_files/orbits_<k>_<n>.txt`) |
+| `--delta-t` | 1 | Max gap between consecutive events, in snapshots |
+| `--min-albums` | 2 | Shared albums that make an edge |
+| `--causal` | off | Causal graphlets (counter `-t`): extend only with edges that are new, i.e. not present in the previous `delta_t` snapshots |
+| `--years` | all | Cutoff years |
+| `--jobs` | 1 | Cutoff years counted in parallel |
+| `--force` / `--keep-raw` | off | Recompute stored years / keep snapshot files and raw output |
+
+Outputs in `data/processed/temporal/<name>/dgdv/w<window>_k<k>_n<n>_dt<dt>_m<min_albums>[_causal]/`:
+`gdv_<t>.parquet` (`node_id` × orbit counts; artists without an edge by t are
+not listed) and `manifest.json` (options, orbit list, per-year snapshots, events,
+runtime, compile command, counter checksum). Years that are already stored are
+skipped.
+
+```powershell
+python data_extraction/09_build_dynamic_gdvs.py --window 3 --jobs 3
+```
+
+Load with `T.dynamic_gdvs(t, window=3)`, or plug into the prediction features:
+`T.dataset(years, node_features=lambda t: T.dynamic_gdvs(t, window=3))`.
+With k=3, n=3 and 1-year snapshots, the 1989 cutoff has about 1.25M events.
+Counting time grows roughly in line with the event count (1975: 149k events,
+about 30 s; 1980: 376k events, about 100 s, 0.7 GB).
 
 ## Temporal clustering: `src/hgmusic/clustering.py`
 

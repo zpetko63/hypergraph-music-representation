@@ -26,6 +26,11 @@ Activity snapshots (for temporal clustering) are not cumulative: they link the
 artists who worked together in one year, or in a window of years:
 
     g = T.activity_graph(1977, window=3, artists=temporal.network_artists())
+
+Dynamic GDVs (data_extraction/09_build_dynamic_gdvs.py, src/hgmusic/dgdv.py) are
+node features at year t from accumulating snapshots up to t:
+
+    X, y, info = T.dataset(years, node_features=lambda t: T.dynamic_gdvs(t, window=1))
 """
 import json
 import sys
@@ -156,6 +161,27 @@ class TemporalData:
         g.es["weight"] = e["weight"].tolist()
         g["year"], g["window"] = year, window
         return g
+
+    # ------------------------------------------------------------ dynamic GDVs
+    def dynamic_gdvs(self, t, window=1, k=3, n=3, delta_t=1, min_albums=MIN_ALBUMS,
+                     causal=False, prefix="dgdv_"):
+        """Dynamic GDVs at cutoff year t (albums up to t only), stored by
+        data_extraction/09_build_dynamic_gdvs.py. DataFrame indexed by node_id,
+        one column per orbit (`prefix` + orbit code, e.g. dgdv_1223_2). Artists
+        without an edge by t are not listed (pair_features fills them with 0).
+
+        As the node_features hook:
+            T.dataset(years, node_features=lambda t: T.dynamic_gdvs(t, window=3))
+        """
+        from . import dgdv
+        method = dgdv.method_name(window, k, n, delta_t, min_albums, causal)
+        path = self.path / "dgdv" / method / f"gdv_{t}.parquet"
+        if not path.exists():
+            cmd = (f"python data_extraction/09_build_dynamic_gdvs.py --name {self.path.name} "
+                   f"--window {window} --k {k} --n {n} --delta-t {delta_t} "
+                   f"--min-albums {min_albums}" + (" --causal" if causal else ""))
+            raise FileNotFoundError(f"{path} not found. Run: {cmd}")
+        return pd.read_parquet(path).add_prefix(prefix)
 
     def new_edges(self, t, horizon=1, min_albums=MIN_ALBUMS):
         """Pairs that become edges in years t+1 .. t+horizon."""

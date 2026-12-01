@@ -1,0 +1,25 @@
+//TEST
+
+./count_tmp_graphlets /input./test/1.txt,./input/test/2.txt,./input/test/3.txt,./input/test/4.txt 4 4 1 ./output/test -v ./vector_files/graphlets_4_4.txt -g ./vector_files/orbits_4_4.txt -d ' '
+
+
+//TEST-1
+
+./count_tmp_graphlets ./input/test_1/1.txt,./input/test_1/2.txt,./input/test_1/3.txt,./input/test_1/4.txt 4 4 1 ./output/test1 -v ./vector_files/graphlets_4_4.txt -g ./vector_files/orbits_4_4.txt -d ' '
+./gdvs_dynamics ./output/test1_gdv.txt ./output/test1_gdv.txt ./output/test1_gdvs.txt ./vector_files/orbits_4_4.txt 138
+
+./count_tmp_graphlets ./input/test_1/1.txt,./input/test_1/2.txt,./input/test_1/3.txt,./input/test_1/4.txt 4 4 1 ./output/test1_t -v ./vector_files/graphlets_4_4.txt -g ./vector_files/orbits_4_4.txt -d ' ' -t
+./gdvs_dynamics ./output/test1_t_gdv.txt ./output/test1_t_gdv.txt ./output/test1_t_gdvs.txt ./vector_files/orbits_4_4.txt 138
+
+
+//ENRON
+
+./count_tmp_graphlets ./input/enron/enron-cleaned.edges 4 4 3600 ./output/enron_temporal -v ./vector_files/graphlets_4_4.txt -g ./vector_files/orbits_4_4.txt -d ;
+
+
+./count_tmp_graphlets ./input/enron/snapshot_2001-01-31.txt,./input/enron/snapshot_2001-03-04.txt,./input/enron/snapshot_2001-04-04.txt,./input/enron/snapshot_2001-05-06.txt,./input/enron/snapshot_2001-06-06.txt,./input/enron/snapshot_2001-07-08.txt,./input/enron/snapshot_2001-08-08.txt,./input/enron/snapshot_2001-09-10.txt,./input/enron/snapshot_2001-10-11.txt,./input/enron/snapshot_2001-11-11.txt,./input/enron/snapshot_2001-12-12.txt,./input/enron/snapshot_2002-01-13.txt,./input/enron/snapshot_2002-02-13.txt,./input/enron/snapshot_2002-03-18.txt,./input/enron/snapshot_2002-03-31.txt 6 4 1 ./output/enron -v ./vector_files/graphlets_6_4.txt -g ./vector_files/orbits_6_4.txt  -d ' '
+
+
+./gdvs_dynamics ./output/enron_gdv.txt ./output/enron_gdv.txt ./output/enron_gdvs.txt ./vector_files/orbits_6_4.txt 3727
+
+./gdvs_dynamics ./output/enron_t_gdv.txt ./output/enron_t_gdv.txt ./output/enron_t_gdvs.txt ./vector_files/orbits_6_4.txt 3727

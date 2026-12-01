@@ -1,0 +1,6 @@
+b a
+b c
+b d
+d c
+e a
+f c

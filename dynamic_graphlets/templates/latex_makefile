@@ -1,0 +1,19 @@
+texfilename=%(tex_filename)s
+
+pdf: ps
+	ps2pdf  -dCompatibilityLevel=1.4 -dPDFSETTINGS=/%(pdf_quality)s ${texfilename}.ps
+
+ps: dvi
+	dvips ${texfilename}.dvi
+
+dvi:
+	latex ${texfilename}
+	latex ${texfilename}
+
+pdflatex:
+	pdflatex ${texfilename}
+	pdflatex ${texfilename}
+
+.PHONY: clean
+clean:
+	 rm -f ${texfilename}.ps ${texfilename}.pdf ${texfilename}.log ${texfilename}.aux ${texfilename}.out ${texfilename}.dvi ${texfilename}.bbl ${texfilename}.blg

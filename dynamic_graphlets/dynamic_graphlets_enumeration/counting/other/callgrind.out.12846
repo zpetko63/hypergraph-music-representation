@@ -1,0 +1,8449 @@
+version: 1
+creator: callgrind-3.8.1
+pid: 12846
+cmd:  ./count_tmp_graphlets ./test/1.txt,./test/2.txt,./test/3.txt,./test/4.txt 3 3 1 ./output1 -v ./graphlet_list.txt -g
+part: 1
+
+
+desc: I1 cache: 
+desc: D1 cache: 
+desc: LL cache: 
+
+desc: Timerange: Basic block 0 - 844597
+desc: Trigger: Program termination
+
+positions: line
+events: Ir
+summary: 4042604
+
+
+ob=(2) ???
+fl=(2) ???
+fn=(1862) 0x000000333ba43fb8
+0 2
+cob=(6) /lib64/libm-2.12.so
+cfi=(6) ???
+cfn=(1864) 0x000000333ba03e90
+calls=1 0 
+0 1389
+0 2
+
+fn=(394) 0x00000000004021e0
+0 2
+cob=(8) /afs/nd.edu/user19/yhulovat/Research/dynamic_graphlets/counting/count_tmp_graphlets
+cfi=(8) ???
+cfn=(396) 0x00000000004026bc
+calls=1 0 
+0 6
+0 1
+cob=(8)
+cfi=(8)
+cfn=(402) 0x0000000000402750
+calls=1 0 
+0 6
+0 1
+cob=(8)
+cfi=(8)
+cfn=(408) 0x000000000040cc70
+calls=1 0 
+0 91471
+0 2
+
+fn=(172) 0x0000000004801448
+0 2
+cob=(4) /usr/lib64/valgrind/vgpreload_core-amd64-linux.so
+cfi=(4) ???
+cfn=(174) 0x0000000000000490
+calls=1 0 
+0 6
+0 1
+cob=(4)
+cfi=(4)
+cfn=(180) 0x0000000000000530
+calls=1 0 
+0 6
+0 1
+cob=(4)
+cfi=(4)
+cfn=(186) 0x00000000000006d0
+calls=1 0 
+0 11
+0 2
+
+fn=(226) 0x000000333ba03d90
+0 2
+cob=(6)
+cfi=(6)
+cfn=(228) 0x000000333ba03e70
+calls=1 0 
+0 6
+0 1
+cob=(6)
+cfi=(6)
+cfn=(234) 0x000000333ba03f10
+calls=1 0 
+0 6
+0 1
+cob=(6)
+cfi=(6)
+cfn=(240) 0x000000333ba43f80
+calls=1 0 
+0 11
+0 2
+
+fn=(1816) 0x0000000004801708
+0 2
+cob=(4)
+cfi=(4)
+cfn=(1818) 0x00000000000004b0
+calls=1 0 
+0 970
+0 2
+
+fn=(1840) 0x00000033422c3378
+0 2
+cob=(7) /usr/lib64/libstdc++.so.6.0.13
+cfi=(7) ???
+cfn=(1842) 0x0000003342256410
+calls=1 0 
+0 1432
+0 2
+
+fn=(1882) 0x0000003341a12f78
+0 2
+cob=(5) /lib64/libgcc_s-4.4.7-20120601.so.1
+cfi=(5) ???
+cfn=(1884) 0x0000003341a02930
+calls=1 0 
+0 1389
+0 2
+
+fn=(246) 0x0000003342253b30
+0 2
+cob=(7)
+cfi=(7)
+cfn=(248) 0x00000033422563f0
+calls=1 0 
+0 6
+0 1
+cob=(7)
+cfi=(7)
+cfn=(254) 0x0000003342256490
+calls=1 0 
+0 6
+0 1
+cob=(7)
+cfi=(7)
+cfn=(260) 0x00000033422c3340
+calls=1 0 
+0 1676
+0 2
+
+fn=(206) 0x0000003341a02618
+0 2
+cob=(5)
+cfi=(5)
+cfn=(208) 0x0000003341a02910
+calls=1 0 
+0 6
+0 1
+cob=(5)
+cfi=(5)
+cfn=(214) 0x0000003341a029b0
+calls=1 0 
+0 6
+0 1
+cob=(5)
+cfi=(5)
+cfn=(220) 0x0000003341a12f40
+calls=1 0 
+0 11
+0 2
+
+fn=(1806) 0x000000000040cca8
+0 2
+cob=(8)
+cfi=(8)
+cfn=(1808) 0x00000000004026e0
+calls=1 0 
+0 18
+0 2
+
+ob=(6)
+fl=(6)
+fn=(234)
+0 6
+
+fn=(228)
+0 6
+
+fn=(240)
+0 11
+
+fn=(1864)
+0 10
+cob=(3) /lib64/libc-2.12.so
+cfi=(3) ???
+cfn=(1830) __cxa_finalize
+calls=1 0 
+0 74
+cob=(1) /lib64/ld-2.12.so
+cfi=(1) ???
+cfn=(338) _dl_runtime_resolve
+calls=1 0 
+0 1292
+0 13
+
+ob=(3)
+fl=(3)
+fn=(200) __libc_global_ctors
+0 8
+cfn=(202) init_cacheinfo
+calls=1 0 
+0 146
+0 5
+
+fn=(556) _dl_mcount_wrapper_check
+0 512
+
+fn=(570) wctype_l
+0 81
+cfn=(572) __GI_strlen
+calls=9 0 
+0 150
+0 276
+cfn=(572)
+calls=40 0 
+0 671
+0 18
+cfn=(572)
+calls=9 0 
+0 126
+0 463
+
+fn=(836) malloc_consolidate
+0 24634
+
+fn=(880) memcpy
+0 47094
+
+fn=(1196) fileno
+0 469
+
+fn=(1298) fclose@@GLIBC_2.2.5
+0 407
+cfn=(1312) _IO_file_finish@@GLIBC_2.2.5
+calls=11 0 
+0 352
+0 132
+cfn=(912) free
+calls=11 0 
+0 1402
+0 99
+cfn=(1302) _IO_file_close_it@@GLIBC_2.2.5
+calls=11 0 
+0 913
+0 44
+cfn=(1300) _IO_un_link
+calls=11 0 
+0 888
+0 88
+
+fn=(1314) _IO_default_finish
+0 154
+cfn=(1300)
+calls=11 0 
+0 110
+
+fn=(1456) __overflow
+0 12
+cfn=(1388) _IO_file_overflow@@GLIBC_2.2.5
+calls=2 0 
+0 266
+
+fn=(1462) __write_nocancel
+0 280
+
+fn=(1762) vfprintf
+0 66
+cfn=(1764) strchrnul
+calls=2 0 
+0 46
+0 26
+cfn=(1402) _IO_default_xsputn
+calls=2 0 
+0 36
+0 10
+cfn=(912)
+calls=2 0 
+0 14
+0 4
+cfn=(912)
+calls=2 0 
+0 14
+0 174
+cfn=(1764)
+calls=2 0 
+0 46
+0 20
+cfn=(1402)
+calls=2 0 
+0 36
+0 138
+cfn=(1766) __printf_fp
+calls=2 0 
+0 2348
+0 130
+
+fn=(1830)
+0 150
+cob=(7)
+cfi=(7)
+cfn=(1854) 0x0000003342269ce0
+calls=1 0 
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1852) 0x0000003342269cf0
+calls=1 0 
+0 4
+0 121
+cfn=(1832) __unregister_atfork
+calls=4 0 
+0 60
+
+fn=(150) strncasecmp
+0 10
+
+fn=(344) __new_exitfn
+0 146
+
+fn=(892) getenv
+0 9
+cfn=(572)
+calls=1 0 
+0 14
+0 344
+
+fn=(914) _int_free
+0 163805
+
+fn=(1758) vsnprintf
+0 40
+cfn=(1116) _IO_no_init
+calls=2 0 
+0 82
+0 18
+cfn=(1760) _IO_str_init_static_internal
+calls=2 0 
+0 104
+0 8
+cfn=(1762)
+calls=2 0 
+0 3108
+0 22
+
+fn=(1906) _IO_flush_all_lockp
+0 77
+
+fn=(198) __GI_strrchr
+0 51
+
+fn=(548) wctob
+0 2432
+
+fn=(834) _int_malloc
+0 121771
+cfn=(836)
+calls=10 0 
+0 23964
+0 100344
+cfn=(836)
+calls=1 0 
+0 670
+0 5349
+cfn=(838) __default_morecore
+calls=1 0 
+0 61
+0 46
+cfn=(838)
+calls=1 0 
+0 27
+0 19
+
+fn=(928) memchr
+0 5252
+
+fn=(1126) open
+0 22
+cfn=(1128) __open_nocancel
+calls=11 0 
+0 55
+
+fn=(1132) __fopen_maybe_mmap
+0 44
+
+fn=(1292) __errno_location
+0 33
+
+fn=(1352) _wordcopy_fwd_aligned
+0 559
+
+fn=(1398) mmap
+0 6
+
+fn=(1400) _IO_do_write@@GLIBC_2.2.5
+0 104
+cfn=(1458) _IO_file_write@@GLIBC_2.2.5
+calls=3 0 
+0 126
+0 60
+
+fn=(1486) ____strtol_l_internal
+0 318
+
+fn=(1770) isinf
+0 26
+
+fn=(1772) __mpn_extract_double
+0 46
+
+fn=(1778) __mpn_rshift
+0 50
+
+fn=(1786) exit
+0 74
+cfn=(1904) _IO_cleanup
+calls=1 0 
+0 256
+0 5
+cfn=(1912) _Exit
+calls=1 0 
+0 5
+0 16
+cob=(1)
+cfi=(1)
+cfn=(1802) _dl_fini
+calls=1 0 
+0 6280
+cob=(7)
+cfi=(7)
+cfn=(1792) std::ios_base::Init::~Init()
+calls=1 0 
+0 1490
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1158
+0 2
+
+fn=(1910) _IO_default_setbuf
+0 9
+cfn=(1478) _IO_file_sync@@GLIBC_2.2.5
+calls=1 0 
+0 13
+0 10
+cfn=(1310) _IO_setb
+calls=1 0 
+0 19
+0 12
+
+fn=(470) newlocale
+0 42
+
+fn=(832) __linkin_atfork
+0 9
+
+fn=(886) getopt
+0 18
+cfn=(888) _getopt_internal
+calls=3 0 
+0 1278
+0 6
+
+fn=(1120) _IO_file_init@@GLIBC_2.2.5
+0 88
+cfn=(1122) _IO_link_in
+calls=11 0 
+0 847
+0 55
+
+fn=(1122)
+0 968
+
+fn=(1204) __read_nocancel
+0 70
+
+fn=(1388)
+0 827
+cfn=(1400)
+calls=2 0 
+0 108
+0 14
+cfn=(1400)
+calls=2 0 
+0 182
+0 6
+cfn=(1390) _IO_doallocbuf
+calls=1 0 
+0 101
+0 6
+
+fn=(1832)
+0 60
+
+fn=(1908) _IO_file_setbuf@@GLIBC_2.2.5
+0 3
+cfn=(1910)
+calls=1 0 
+0 63
+0 12
+
+fn=(146) strcasecmp
+0 3
+cfn=(148) __init_cpu_features
+calls=1 0 
+0 32
+0 8
+
+fn=(194) _dl_vdso_vsym
+0 16
+
+fn=(342) __cxa_atexit
+0 36
+cfn=(344)
+calls=4 0 
+0 146
+0 64
+
+fn=(558) __gconv_btwoc_ascii
+0 640
+
+fn=(780) clock
+0 8
+cfn=(782) sysconf
+calls=2 0 
+0 74
+0 6
+cfn=(786) times
+calls=2 0 
+0 22
+0 24
+
+fn=(782)
+0 58
+cfn=(784) __getclktck
+calls=2 0 
+0 12
+0 4
+
+fn=(828) getpagesize
+0 6
+
+fn=(888)
+0 39
+cfn=(890) _getopt_internal_r
+calls=3 0 
+0 1206
+0 33
+
+fn=(912)
+0 34584
+cfn=(914)
+calls=2304 0 
+0 163805
+0 4
+
+fn=(1116)
+0 130
+cfn=(1118) _IO_old_init
+calls=13 0 
+0 306
+0 273
+
+fn=(1118)
+0 306
+
+fn=(1124) _IO_file_fopen@@GLIBC_2.2.5
+0 499
+cfn=(1126)
+calls=11 0 
+0 77
+0 143
+cfn=(1122)
+calls=11 0 
+0 121
+0 33
+cfn=(1130) __GI_strstr
+calls=11 0 
+0 297
+0 66
+
+fn=(1130)
+0 297
+
+fn=(1304) _IO_unsave_markers
+0 55
+
+fn=(1312)
+0 88
+cfn=(1314)
+calls=11 0 
+0 264
+
+fn=(1498) mempcpy
+0 72
+
+fn=(1776) __mpn_mul_1
+0 256
+
+fn=(196) __init_misc
+0 12
+cfn=(198)
+calls=1 0 
+0 51
+0 12
+
+fn=(674) strcmp
+0 10
+
+fn=(770) __sigsetjmp
+0 18
+cfn=(772) __sigjmp_save
+calls=1 0 
+0 9
+
+fn=(826) ptmalloc_init
+0 22
+cfn=(828)
+calls=1 0 
+0 6
+0 24
+cfn=(832)
+calls=1 0 
+0 9
+0 343
+cfn=(830) _dl_addr
+calls=1 0 
+0 59458
+0 25
+
+fn=(838)
+0 4
+cfn=(840) sbrk
+calls=2 0 
+0 74
+0 10
+
+fn=(890)
+0 71
+cfn=(892)
+calls=1 0 
+0 367
+0 148
+cfn=(894) __GI_strchr
+calls=2 0 
+0 74
+0 56
+cfn=(916) exchange
+calls=2 0 
+0 359
+0 131
+
+fn=(1112) __fopen_internal
+0 110
+cfn=(822) malloc
+calls=11 0 
+0 2484
+0 121
+cfn=(1116)
+calls=11 0 
+0 627
+0 44
+cfn=(1120)
+calls=11 0 
+0 990
+0 55
+cfn=(1124)
+calls=11 0 
+0 1236
+0 99
+cfn=(1132)
+calls=11 0 
+0 44
+
+fn=(1386) _IO_file_xsputn@@GLIBC_2.2.5
+0 157
+cfn=(1388)
+calls=2 0 
+0 285
+0 34
+cfn=(1402)
+calls=1 0 
+0 1035
+0 495
+cfn=(1498)
+calls=1 0 
+0 36
+0 278
+
+fn=(1396) _fxstat
+0 10
+
+fn=(1402)
+0 277
+cfn=(1388)
+calls=21 0 
+0 693
+0 137
+
+fn=(1454) putc
+0 80
+cfn=(1456)
+calls=2 0 
+0 278
+0 4
+
+fn=(1460) write
+0 112
+cfn=(1462)
+calls=56 0 
+0 280
+
+fn=(1484) strtol
+0 12
+cfn=(1486)
+calls=3 0 
+0 318
+
+fn=(1764)
+0 92
+
+fn=(1780) hack_digit.15673
+0 280
+cfn=(1776)
+calls=14 0 
+0 210
+0 182
+
+fn=(390) (below main)
+0 21
+cfn=(342)
+calls=1 0 
+0 62
+0 11
+cob=(8)
+cfi=(8)
+cfn=(392) __libc_csu_init
+calls=1 0 
+0 91514
+0 8
+cfn=(768) _setjmp
+calls=1 0 
+0 29
+0 13
+cob=(8)
+cfi=(8)
+cfn=(774) main
+calls=1 0 
+0 2634718
+0 2
+cfn=(1786)
+calls=1 0 
+0 9286
+0 2
+
+fn=(572)
+0 17203
+
+fn=(822)
+0 51159
+cfn=(834)
+calls=2325 0 
+0 251226
+0 30231
+cfn=(824) malloc_hook_ini
+calls=1 0 
+0 60955
+
+fn=(823) malloc'2
+0 22
+cfn=(834)
+calls=1 0 
+0 1025
+0 13
+
+fn=(824)
+0 5
+cfn=(826)
+calls=1 0 
+0 59887
+0 3
+cfn=(823)
+calls=1 0 
+0 1060
+
+fn=(1128)
+0 55
+
+fn=(1302)
+0 154
+cfn=(1304)
+calls=11 0 
+0 55
+0 33
+cfn=(1306) _IO_file_close
+calls=11 0 
+0 77
+0 99
+cfn=(1310)
+calls=11 0 
+0 187
+0 88
+cfn=(1300)
+calls=11 0 
+0 110
+0 110
+
+fn=(1306)
+0 22
+cfn=(1308) __close_nocancel
+calls=11 0 
+0 55
+
+fn=(1308)
+0 55
+
+fn=(1310)
+0 257
+
+fn=(1384) fwrite
+0 404
+cfn=(1386)
+calls=1 0 
+0 1263
+0 35
+cfn=(1386)
+calls=7 0 
+0 1057
+0 80
+
+fn=(1394) _IO_file_stat
+0 4
+cfn=(1396)
+calls=1 0 
+0 10
+
+fn=(1458)
+0 63
+cfn=(1460)
+calls=3 0 
+0 21
+0 42
+
+fn=(1478)
+0 117
+
+fn=(1902) __libc_fini
+0 6
+
+fn=(148)
+0 32
+
+fn=(192) _init
+0 23
+cfn=(194)
+calls=1 0 
+0 8
+0 9
+cfn=(194)
+calls=1 0 
+0 8
+0 7
+cfn=(196)
+calls=1 0 
+0 75
+0 1
+cfn=(200)
+calls=1 0 
+0 159
+0 12
+
+fn=(204) handle_amd
+0 89
+
+fn=(676) __GI_strcmp
+0 38400
+
+fn=(894)
+0 74
+
+fn=(1110) fopen@@GLIBC_2.2.5
+0 22
+cfn=(1112)
+calls=11 0 
+0 5810
+
+fn=(1300)
+0 1108
+
+fn=(1390)
+0 11
+cfn=(1392) _IO_file_doallocate
+calls=1 0 
+0 88
+0 2
+
+fn=(1760)
+0 30
+cfn=(1310)
+calls=2 0 
+0 34
+0 40
+
+fn=(1766)
+0 72
+cfn=(1768) isnan
+calls=2 0 
+0 14
+0 26
+cfn=(1770)
+calls=2 0 
+0 26
+0 46
+cfn=(1772)
+calls=2 0 
+0 46
+0 212
+cfn=(1780)
+calls=2 0 
+0 96
+0 312
+cfn=(572)
+calls=2 0 
+0 28
+0 142
+cfn=(1498)
+calls=2 0 
+0 36
+0 182
+cfn=(1780)
+calls=12 0 
+0 576
+0 104
+cfn=(1774) __mpn_lshift
+calls=2 0 
+0 30
+0 274
+cfn=(1776)
+calls=2 0 
+0 46
+0 28
+cfn=(1778)
+calls=2 0 
+0 50
+0 2
+
+fn=(1768)
+0 14
+
+fn=(1912)
+0 5
+
+fn=(202)
+0 35
+cfn=(204)
+calls=1 0 
+0 29
+0 3
+cfn=(204)
+calls=1 0 
+0 31
+0 3
+cfn=(204)
+calls=1 0 
+0 29
+0 16
+
+fn=(542) uselocale
+0 126
+
+fn=(554) btowc
+0 5632
+cfn=(556)
+calls=128 0 
+0 512
+0 384
+cfn=(558)
+calls=128 0 
+0 640
+0 2048
+
+fn=(768)
+0 2
+cfn=(770)
+calls=1 0 
+0 27
+
+fn=(772)
+0 9
+
+fn=(784)
+0 12
+
+fn=(786)
+0 22
+
+fn=(798) strlen
+0 16
+
+fn=(830)
+0 14
+cob=(1)
+cfi=(1)
+cfn=(38) rtld_lock_default_lock_recursive
+calls=1 0 
+0 2
+0 59427
+cob=(1)
+cfi=(1)
+cfn=(40) rtld_lock_default_unlock_recursive
+calls=1 0 
+0 2
+0 13
+
+fn=(840)
+0 30
+cfn=(842) brk
+calls=1 0 
+0 12
+0 16
+cfn=(842)
+calls=1 0 
+0 12
+0 4
+
+fn=(842)
+0 24
+
+fn=(916)
+0 359
+
+fn=(1202) read
+0 28
+cfn=(1204)
+calls=14 0 
+0 70
+
+fn=(1350) memmove
+0 13178
+cfn=(1352)
+calls=24 0 
+0 559
+0 24
+
+fn=(1392)
+0 10
+cfn=(1394)
+calls=1 0 
+0 14
+0 15
+cfn=(1398)
+calls=1 0 
+0 6
+0 7
+cfn=(1310)
+calls=1 0 
+0 17
+0 19
+
+fn=(1476) fflush
+0 176
+cfn=(1478)
+calls=8 0 
+0 104
+0 152
+
+fn=(1774)
+0 30
+
+fn=(1904)
+0 7
+cfn=(1906)
+calls=1 0 
+0 77
+0 50
+cfn=(1908)
+calls=1 0 
+0 78
+0 44
+
+ob=(1)
+fl=(1)
+fn=(14) dl_main
+0 24
+cfn=(16) process_envvars
+calls=1 0 
+0 584
+0 11
+cfn=(20) _dl_new_object
+calls=1 0 
+0 247
+0 9
+cfn=(36) _dl_add_to_namespace_list
+calls=1 0 
+0 31
+0 175
+cfn=(42) strcmp
+calls=1 0 
+0 7
+0 212
+cfn=(4) _dl_setup_hash
+calls=1 0 
+0 24
+0 7
+cfn=(44) _dl_discover_osversion
+calls=1 0 
+0 92
+0 10
+cfn=(48) _dl_init_paths
+calls=1 0 
+0 13276
+0 3
+cfn=(62) _dl_debug_initialize
+calls=1 0 
+0 23
+0 43
+cfn=(64) _dl_count_modids
+calls=1 0 
+0 5
+0 12
+cfn=(66) _dl_debug_state
+calls=1 0 
+0 1
+0 11
+cfn=(100) access
+calls=1 0 
+0 11
+0 17
+cfn=(102) _dl_map_object_deps
+calls=1 0 
+0 36519
+0 163
+cfn=(122) _dl_receive_error
+calls=1 0 
+0 11075
+0 169
+cfn=(138) _dl_relocate_object
+calls=6 0 
+0 1228030
+0 22
+cfn=(154) _dl_add_to_slotinfo
+calls=2 0 
+0 48
+0 39
+cfn=(160) _dl_allocate_tls_init
+calls=1 0 
+0 201
+0 7
+cfn=(162) _dl_sysdep_start_cleanup
+calls=1 0 
+0 1
+0 6
+cfn=(62)
+calls=1 0 
+0 9
+0 3
+cfn=(66)
+calls=1 0 
+0 1
+0 2
+cfn=(164) _dl_unload_cache
+calls=1 0 
+0 15
+0 17
+cfn=(138)
+calls=1 0 
+0 7214
+0 36
+cfn=(132) init_tls
+calls=1 0 
+0 621
+0 63
+cfn=(34) memcpy
+calls=1 0 
+0 63
+0 8
+cfn=(58) strsep
+calls=1 0 
+0 943
+0 3
+cfn=(58)
+calls=1 0 
+0 4
+0 14
+cfn=(68) do_preload
+calls=1 0 
+0 2225
+0 19
+
+fn=(16)
+0 26
+cfn=(18) _dl_next_ld_env_entry
+calls=1 0 
+0 284
+0 4
+cfn=(18)
+calls=2 0 
+0 72
+0 198
+
+fn=(32) __libc_memalign
+0 923
+cfn=(60) mmap
+calls=5 0 
+0 30
+0 328
+
+fn=(108) _xstat
+0 343
+
+fn=(156) _dl_higher_prime_number
+0 148
+
+fn=(8) brk
+0 11
+
+fn=(42)
+0 14425
+cfn=(43) strcmp'2
+calls=1756 0 
+0 139745
+0 2844
+
+fn=(43)
+0 135791
+cfn=(43)
+calls=17769 0 
+0 1092700
+0 3954
+
+fn=(66)
+0 2
+
+fn=(68)
+0 17
+cfn=(70) _dl_catch_error
+calls=1 0 
+0 2198
+0 10
+
+fn=(82) expand_dynamic_string_token
+0 13
+cfn=(54) index
+calls=1 0 
+0 52
+0 4
+cfn=(10) strlen
+calls=1 0 
+0 73
+0 3
+cfn=(28) malloc
+calls=1 0 
+0 28
+0 13
+cfn=(34)
+calls=1 0 
+0 52
+
+fn=(84) open_verify
+0 1678
+cfn=(86) open
+calls=70 0 
+0 740
+0 250
+cfn=(88) read
+calls=5 0 
+0 25
+0 1496
+cfn=(114) bcmp
+calls=2 0 
+0 178
+0 8
+
+fn=(122)
+0 11
+cfn=(72) _dl_initial_error_catch_tsd
+calls=1 0 
+0 2
+0 7
+cfn=(124) version_check_doit
+calls=1 0 
+0 11045
+0 10
+
+fn=(124)
+0 6
+cfn=(126) _dl_check_all_versions
+calls=1 0 
+0 11035
+0 4
+
+fn=(136) _dl_allocate_tls_storage
+0 7
+cfn=(32)
+calls=1 0 
+0 50
+0 316
+cfn=(24) calloc
+calls=1 0 
+0 37
+0 10
+
+fn=(144) check_match.12444
+0 54579
+cfn=(42)
+calls=1361 0 
+0 117130
+0 12964
+cfn=(42)
+calls=136 0 
+0 26046
+0 3182
+
+fn=(152) _dl_protect_relro
+0 60
+cfn=(94) mprotect
+calls=4 0 
+0 20
+0 16
+
+fn=(158) free
+0 10
+
+fn=(10)
+0 2303
+
+fn=(12) sbrk
+0 17
+
+fn=(78) _dl_map_object
+0 921
+cfn=(80) _dl_name_match_p
+calls=56 0 
+0 3435
+0 270
+cfn=(54)
+calls=5 0 
+0 146
+0 16
+cfn=(82)
+calls=1 0 
+0 238
+0 12
+cfn=(84)
+calls=1 0 
+0 206
+0 88
+cfn=(90) _dl_map_object_from_fd
+calls=5 0 
+0 7734
+0 28
+cfn=(10)
+calls=4 0 
+0 236
+0 104
+cfn=(106) open_path
+calls=4 0 
+0 12530
+0 64
+cfn=(110) _dl_load_cache_lookup
+calls=4 0 
+0 5179
+0 68
+cfn=(84)
+calls=4 0 
+0 1114
+0 20
+cfn=(118) local_strdup
+calls=4 0 
+0 563
+0 527
+cfn=(42)
+calls=28 0 
+0 637
+0 84
+
+fn=(104) openaux
+0 154
+cfn=(78)
+calls=11 0 
+0 32091
+0 33
+
+fn=(114)
+0 265
+
+fn=(162)
+0 1
+
+fn=(4)
+0 168
+
+fn=(18)
+0 356
+
+fn=(46) uname
+0 5
+
+fn=(50) _dl_important_hwcaps
+0 60
+cfn=(28)
+calls=1 0 
+0 28
+0 186
+cfn=(52) mempcpy
+calls=1 0 
+0 22
+0 5
+cfn=(52)
+calls=1 0 
+0 22
+0 3
+
+fn=(64)
+0 5
+
+fn=(80)
+0 3171
+cfn=(42)
+calls=453 0 
+0 3178
+0 5016
+cfn=(42)
+calls=467 0 
+0 8322
+0 3199
+
+fn=(94)
+0 45
+
+fn=(98) close
+0 30
+
+fn=(102)
+0 1056
+cfn=(54)
+calls=11 0 
+0 347
+0 110
+cfn=(70)
+calls=11 0 
+0 32905
+0 195
+cfn=(28)
+calls=5 0 
+0 140
+0 55
+cfn=(34)
+calls=5 0 
+0 129
+0 20
+cfn=(34)
+calls=5 0 
+0 129
+0 206
+cfn=(28)
+calls=1 0 
+0 28
+0 106
+cfn=(96) memset
+calls=1 0 
+0 20
+0 424
+cfn=(96)
+calls=5 0 
+0 89
+0 506
+cfn=(34)
+calls=1 0 
+0 51
+0 3
+
+fn=(170) _dl_init
+0 176
+cob=(2)
+cfi=(2)
+cfn=(246)
+calls=1 0 
+0 1694
+cob=(2)
+cfi=(2)
+cfn=(226)
+calls=1 0 
+0 29
+cob=(2)
+cfi=(2)
+cfn=(206)
+calls=1 0 
+0 29
+cob=(3)
+cfi=(3)
+cfn=(192)
+calls=1 0 
+0 302
+0 49
+cob=(2)
+cfi=(2)
+cfn=(172)
+calls=1 0 
+0 29
+0 6
+
+fn=(340) _dl_fixup
+0 9091
+cfn=(140) _dl_lookup_symbol_x
+calls=182 0 
+0 181270
+0 5465
+cob=(3)
+cfi=(3)
+cfn=(798)
+calls=2 0 
+0 16
+cob=(3)
+cfi=(3)
+cfn=(674)
+calls=1 0 
+0 10
+0 6
+
+fn=(36)
+0 42
+cfn=(38)
+calls=6 0 
+0 12
+0 191
+cfn=(40)
+calls=5 0 
+0 10
+0 12
+cfn=(40)
+calls=1 0 
+0 2
+0 2
+
+fn=(58)
+0 7734
+
+fn=(86)
+0 745
+
+fn=(90)
+0 85
+cfn=(62)
+calls=5 0 
+0 45
+0 25
+cfn=(92) _fxstat
+calls=5 0 
+0 50
+0 290
+cfn=(20)
+calls=5 0 
+0 2176
+0 914
+cfn=(120) _dl_next_tls_modid
+calls=2 0 
+0 12
+0 697
+cfn=(60)
+calls=5 0 
+0 30
+0 255
+cfn=(96)
+calls=5 0 
+0 673
+0 170
+cfn=(60)
+calls=5 0 
+0 30
+0 1426
+cfn=(98)
+calls=2 0 
+0 10
+0 6
+cfn=(98)
+calls=3 0 
+0 15
+0 55
+cfn=(4)
+calls=5 0 
+0 120
+0 75
+cfn=(36)
+calls=5 0 
+0 240
+0 95
+cfn=(94)
+calls=5 0 
+0 25
+0 23
+cfn=(60)
+calls=2 0 
+0 12
+0 180
+
+fn=(116) _dl_cache_libcmp
+0 656
+cfn=(117) _dl_cache_libcmp'2
+calls=41 0 
+0 3139
+
+fn=(117)
+0 2981
+cfn=(117)
+calls=147 0 
+0 8651
+0 158
+
+fn=(142) do_lookup_x
+0 299114
+cfn=(38)
+calls=48 0 
+0 96
+0 5805
+cfn=(40)
+calls=48 0 
+0 96
+0 1806
+cfn=(80)
+calls=342 0 
+0 15998
+0 1714
+cfn=(156)
+calls=2 0 
+0 148
+0 8
+cfn=(24)
+calls=2 0 
+0 99
+0 2944
+cfn=(158)
+calls=2 0 
+0 10
+0 19
+cfn=(24)
+calls=1 0 
+0 37
+0 69076
+cfn=(144)
+calls=1366 0 
+0 213901
+0 14162
+
+fn=(28)
+0 135
+cfn=(32)
+calls=45 0 
+0 1231
+
+fn=(56) fillin_rpath
+0 19
+cfn=(58)
+calls=1 0 
+0 1217
+0 24
+cfn=(58)
+calls=8 0 
+0 5570
+0 43
+cfn=(10)
+calls=8 0 
+0 698
+0 424
+cfn=(28)
+calls=8 0 
+0 249
+0 80
+cfn=(52)
+calls=8 0 
+0 491
+0 496
+
+fn=(60)
+0 108
+
+fn=(62)
+0 77
+
+fn=(70)
+0 108
+cfn=(72)
+calls=12 0 
+0 24
+0 72
+cfn=(74) __sigsetjmp
+calls=12 0 
+0 228
+0 96
+cfn=(104)
+calls=11 0 
+0 32278
+cfn=(76) map_doit
+calls=1 0 
+0 2141
+0 156
+
+fn=(72)
+0 26
+
+fn=(92)
+0 60
+
+fn=(106)
+0 372
+cfn=(52)
+calls=32 0 
+0 1344
+0 1635
+cfn=(52)
+calls=65 0 
+0 1229
+0 260
+cfn=(52)
+calls=65 0 
+0 1795
+0 715
+cfn=(84)
+calls=65 0 
+0 3055
+0 1495
+cfn=(108)
+calls=28 0 
+0 343
+0 287
+
+fn=(128) _dl_check_map_versions
+0 629
+cfn=(80)
+calls=55 0 
+0 3453
+0 418
+cfn=(130) match_symbol
+calls=6 0 
+0 1134
+0 90
+cfn=(130)
+calls=15 0 
+0 2363
+0 844
+cfn=(24)
+calls=6 0 
+0 247
+0 1733
+
+fn=(134) _dl_determine_tlsoffset
+0 84
+
+fn=(140)
+0 556743
+cfn=(142)
+calls=1377 0 
+0 625033
+0 48053
+
+fn=(154)
+0 48
+
+fn=(160)
+0 60
+cfn=(52)
+calls=2 0 
+0 37
+0 8
+cfn=(96)
+calls=2 0 
+0 47
+0 49
+
+fn=(338)
+0 2002
+cfn=(340)
+calls=182 0 
+0 195858
+0 1820
+
+fn=(1804) _dl_sort_fini
+0 28
+cfn=(96)
+calls=1 0 
+0 20
+0 52
+cfn=(96)
+calls=5 0 
+0 89
+0 474
+
+fn=(24)
+0 153
+cfn=(28)
+calls=17 0 
+0 557
+
+fn=(48)
+0 14
+cfn=(50)
+calls=1 0 
+0 326
+0 3
+cfn=(28)
+calls=1 0 
+0 28
+0 13
+cfn=(28)
+calls=1 0 
+0 28
+0 140
+cfn=(54)
+calls=1 0 
+0 223
+0 4
+cfn=(10)
+calls=1 0 
+0 436
+0 8
+cfn=(34)
+calls=1 0 
+0 185
+0 2501
+cfn=(28)
+calls=1 0 
+0 28
+0 10
+cfn=(56)
+calls=1 0 
+0 9311
+0 18
+
+fn=(76)
+0 9
+cfn=(78)
+calls=1 0 
+0 2129
+0 3
+
+fn=(100)
+0 11
+
+fn=(110)
+0 733
+cfn=(116)
+calls=35 0 
+0 3023
+0 209
+cfn=(112) _dl_sysdep_read_whole_file
+calls=1 0 
+0 68
+0 35
+cfn=(114)
+calls=1 0 
+0 87
+0 78
+cfn=(116)
+calls=2 0 
+0 178
+0 20
+cfn=(116)
+calls=4 0 
+0 594
+0 154
+
+fn=(1802)
+0 22
+cfn=(38)
+calls=1 0 
+0 2
+0 101
+cfn=(1804)
+calls=1 0 
+0 663
+0 2
+cfn=(40)
+calls=1 0 
+0 2
+0 105
+cob=(3)
+cfi=(3)
+cfn=(1902)
+calls=1 0 
+0 6
+0 37
+cob=(2)
+cfi=(2)
+cfn=(1882)
+calls=1 0 
+0 1393
+cob=(2)
+cfi=(2)
+cfn=(1862)
+calls=1 0 
+0 1393
+cob=(2)
+cfi=(2)
+cfn=(1840)
+calls=1 0 
+0 1436
+cob=(2)
+cfi=(2)
+cfn=(1816)
+calls=1 0 
+0 974
+cob=(2)
+cfi=(2)
+cfn=(1806)
+calls=1 0 
+0 22
+0 122
+
+fn=(0) 0x000000333ae00b00
+0 2
+cfn=(2) _dl_start
+calls=1 0 
+0 1303262
+0 14
+cfn=(170)
+calls=1 0 
+0 2314
+0 3
+cob=(8)
+cfi=(8)
+cfn=(382) 0x0000000000402690
+calls=1 0 
+0 2737009
+
+fn=(2)
+0 298
+cfn=(4)
+calls=1 0 
+0 24
+0 17
+cfn=(6) _dl_sysdep_start
+calls=1 0 
+0 1302867
+0 56
+
+fn=(34)
+0 1723
+
+fn=(88)
+0 25
+
+fn=(96)
+0 938
+
+fn=(112)
+0 10
+cfn=(86)
+calls=1 0 
+0 5
+0 8
+cfn=(92)
+calls=1 0 
+0 10
+0 8
+cfn=(98)
+calls=1 0 
+0 5
+0 14
+cfn=(60)
+calls=1 0 
+0 6
+0 2
+
+fn=(120)
+0 12
+
+fn=(126)
+0 96
+cfn=(128)
+calls=7 0 
+0 10911
+0 28
+
+fn=(130)
+0 1572
+cfn=(42)
+calls=21 0 
+0 1694
+0 231
+
+fn=(132)
+0 14
+cfn=(24)
+calls=1 0 
+0 37
+0 51
+cfn=(134)
+calls=1 0 
+0 84
+0 1
+cfn=(136)
+calls=1 0 
+0 420
+0 14
+
+fn=(138)
+0 109793
+cfn=(140)
+calls=1192 0 
+0 1046533
+0 28488
+cfn=(152)
+calls=4 0 
+0 96
+0 19660
+cob=(3)
+cfi=(3)
+cfn=(150)
+calls=1 0 
+0 10
+cob=(3)
+cfi=(3)
+cfn=(146)
+calls=1 0 
+0 43
+0 134
+cfn=(34)
+calls=16 0 
+0 823
+0 285
+cfn=(140)
+calls=3 0 
+0 2026
+0 27353
+
+fn=(6)
+0 352
+cfn=(8)
+calls=1 0 
+0 11
+0 7
+cfn=(12)
+calls=1 0 
+0 17
+0 11
+cfn=(14)
+calls=1 0 
+0 1302375
+0 51
+cfn=(10)
+calls=1 0 
+0 41
+0 2
+
+fn=(20)
+0 90
+cfn=(10)
+calls=6 0 
+0 319
+0 48
+cfn=(24)
+calls=6 0 
+0 253
+0 78
+cfn=(34)
+calls=6 0 
+0 174
+0 350
+cfn=(10)
+calls=5 0 
+0 234
+0 175
+cfn=(28)
+calls=5 0 
+0 140
+0 40
+cfn=(52)
+calls=5 0 
+0 166
+0 356
+
+fn=(38)
+0 112
+
+fn=(40)
+0 112
+
+fn=(44)
+0 15
+cfn=(46)
+calls=1 0 
+0 5
+0 72
+
+fn=(52)
+0 5106
+
+fn=(54)
+0 768
+
+fn=(74)
+0 228
+
+fn=(118)
+0 20
+cfn=(10)
+calls=4 0 
+0 266
+0 12
+cfn=(28)
+calls=4 0 
+0 112
+0 36
+cfn=(34)
+calls=4 0 
+0 117
+
+fn=(164)
+0 7
+cfn=(166) munmap
+calls=1 0 
+0 5
+0 3
+
+fn=(166)
+0 5
+
+ob=(7)
+fl=(7)
+fn=(438) std::locale::_Impl::_Impl(unsigned long)
+0 217
+cfn=(444) std::locale::facet::_S_get_c_name()
+calls=1 0 
+0 2
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 915
+0 56
+cfn=(450) std::ctype<char>::ctype(unsigned short const*, bool, unsigned long)
+calls=1 0 
+0 3497
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 784
+0 4
+cfn=(476) std::locale::_Impl::_M_install_facet(std::locale::id const*, std::locale::facet const*)
+calls=1 0 
+0 1047
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1124
+0 3
+cfn=(488) std::codecvt<char, char, __mbstate_t>::codecvt(unsigned long)
+calls=1 0 
+0 22
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 892
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 23
+cfn=(494) std::numpunct<char>::_M_initialize_numpunct(__locale_struct*)
+calls=1 0 
+0 410
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1126
+0 5
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 5
+cfn=(456) std::locale::facet::_S_get_c_locale()
+calls=1 0 
+0 7
+0 5
+cfn=(476)
+calls=1 0 
+0 253
+0 35
+cfn=(500) std::moneypunct<char, false>::_M_initialize_moneypunct(__locale_struct*, char const*)
+calls=1 0 
+0 112
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1234
+0 5
+cfn=(476)
+calls=1 0 
+0 253
+0 35
+cfn=(506) std::moneypunct<char, true>::_M_initialize_moneypunct(__locale_struct*, char const*)
+calls=1 0 
+0 112
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1234
+0 5
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 56
+cfn=(512) std::__timepunct<char>::__timepunct(std::__timepunct_cache<char>*, unsigned long)
+calls=1 0 
+0 1307
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1043
+0 5
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 3
+cfn=(524) std::messages<char>::messages(unsigned long)
+calls=1 0 
+0 26
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 790
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 3
+cfn=(530) std::ctype<wchar_t>::ctype(unsigned long)
+calls=1 0 
+0 23115
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 740
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 3
+cfn=(578) std::codecvt<wchar_t, char, __mbstate_t>::codecvt(unsigned long)
+calls=1 0 
+0 22
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 892
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 23
+cfn=(584) std::numpunct<wchar_t>::_M_initialize_numpunct(__locale_struct*)
+calls=1 0 
+0 345
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1142
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 5
+cfn=(456)
+calls=1 0 
+0 7
+0 5
+cfn=(476)
+calls=1 0 
+0 253
+0 35
+cfn=(590) std::moneypunct<wchar_t, false>::_M_initialize_moneypunct(__locale_struct*, char const*)
+calls=1 0 
+0 108
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1234
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 35
+cfn=(596) std::moneypunct<wchar_t, true>::_M_initialize_moneypunct(__locale_struct*, char const*)
+calls=1 0 
+0 108
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1242
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 56
+cfn=(602) std::__timepunct<wchar_t>::__timepunct(std::__timepunct_cache<wchar_t>*, unsigned long)
+calls=1 0 
+0 1355
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1035
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 8
+cfn=(476)
+calls=1 0 
+0 253
+0 3
+cfn=(614) std::messages<wchar_t>::messages(unsigned long)
+calls=1 0 
+0 26
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 766
+0 4
+cfn=(476)
+calls=1 0 
+0 253
+0 3
+cfn=(482) std::locale::id::_M_id() const
+calls=1 0 
+0 5
+0 5
+cfn=(482)
+calls=1 0 
+0 5
+0 5
+cfn=(482)
+calls=1 0 
+0 5
+0 5
+cfn=(482)
+calls=1 0 
+0 5
+0 5
+cfn=(482)
+calls=1 0 
+0 5
+0 5
+cfn=(482)
+calls=1 0 
+0 5
+0 5
+cfn=(482)
+calls=1 0 
+0 5
+0 5
+cfn=(482)
+calls=1 0 
+0 5
+0 10
+
+fn=(596)
+0 108
+
+fn=(614)
+0 11
+cfn=(456)
+calls=1 0 
+0 7
+0 2
+cfn=(444)
+calls=1 0 
+0 2
+0 4
+
+fn=(642) std::locale::operator=(std::locale const&)
+0 15257
+
+fn=(682) std::ctype<char> const& std::use_facet<std::ctype<char> >(std::locale const&)
+0 3204
+cfn=(482)
+calls=801 0 
+0 4005
+0 8811
+cfn=(666) __dynamic_cast
+calls=801 0 
+0 100125
+0 3204
+
+fn=(732) std::ctype<wchar_t> const& std::use_facet<std::ctype<wchar_t> >(std::locale const&)
+0 16
+cfn=(482)
+calls=4 0 
+0 20
+0 44
+cfn=(666)
+calls=4 0 
+0 312
+0 16
+
+fn=(868) std::string::_M_replace_safe(unsigned long, unsigned long, char const*, unsigned long)
+0 396
+cfn=(874) std::string::_M_mutate(unsigned long, unsigned long, unsigned long)
+calls=36 0 
+0 9857
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 756
+0 477
+cob=(3)
+cfi=(3)
+cfn=(880)
+calls=3 0 
+0 123
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1190
+0 102
+
+fn=(1046) std::ios_base::_M_call_callbacks(std::ios_base::event)
+0 4764
+
+fn=(1092) std::__basic_file<char>::is_open() const
+0 228
+
+fn=(1414) std::ostream& std::ostream::_M_insert<long>(long)
+0 9672
+cfn=(1376) std::ostream::sentry::sentry(std::ostream&)
+calls=744 0 
+0 15624
+0 14340
+cfn=(1416) std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::do_put(std::ostreambuf_iterator<char, std::char_traits<char> >, std::ios_base&, char, long) const
+calls=575 0 
+0 142535
+0 1859
+cfn=(1416)
+calls=169 0 
+0 108794
+0 16908
+
+fn=(1416)
+0 3720
+cfn=(1422) std::ostreambuf_iterator<char, std::char_traits<char> > std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::_M_insert_int<long>(std::ostreambuf_iterator<char, std::char_traits<char> >, std::ios_base&, char, long) const
+calls=744 0 
+0 243123
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1510
+0 2976
+
+fn=(1424) 0x0000003342280920
+0 6714
+cfn=(482)
+calls=746 0 
+0 3730
+0 10444
+
+fn=(1446) std::ostream::put(char)
+0 540
+cfn=(1376)
+calls=54 0 
+0 1134
+0 1190
+cfn=(1448) __gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::overflow(int)
+calls=2 0 
+0 1525
+0 4
+
+fn=(1638) std::basic_filebuf<char, std::char_traits<char> >::sync()
+0 520
+cfn=(1628) std::basic_filebuf<char, std::char_traits<char> >::overflow(int)
+calls=52 0 
+0 10993
+0 104
+
+fn=(1734) std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::do_put(std::ostreambuf_iterator<char, std::char_traits<char> >, std::ios_base&, char, double) const
+0 12
+cfn=(1740) std::ostreambuf_iterator<char, std::char_traits<char> > std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::_M_insert_float<double>(std::ostreambuf_iterator<char, std::char_traits<char> >, std::ios_base&, char, char, double) const
+calls=2 0 
+0 6851
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1529
+0 8
+
+fn=(1740)
+0 52
+cfn=(1424)
+calls=2 0 
+0 56
+0 18
+cfn=(1746) std::__num_base::_S_format_float(std::ios_base const&, char*, char)
+calls=2 0 
+0 54
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1045
+0 6
+cfn=(456)
+calls=2 0 
+0 14
+0 20
+cfn=(1748) 0x000000334227eaa0
+calls=2 0 
+0 4785
+0 10
+cfn=(682)
+calls=2 0 
+0 298
+0 34
+cob=(3)
+cfi=(3)
+cfn=(928)
+calls=2 0 
+0 50
+0 54
+cfn=(1378) __gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::xsputn(char const*, long)
+calls=1 0 
+0 181
+cfn=(1622) std::basic_filebuf<char, std::char_traits<char> >::xsputn(char const*, long)
+calls=1 0 
+0 94
+0 42
+cob=(3)
+cfi=(3)
+cfn=(880)
+calls=2 0 
+0 36
+0 2
+
+fn=(1748)
+0 38
+cob=(3)
+cfi=(3)
+cfn=(542)
+calls=2 0 
+0 42
+0 24
+cob=(3)
+cfi=(3)
+cfn=(1758)
+calls=2 0 
+0 3382
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1237
+0 6
+cob=(3)
+cfi=(3)
+cfn=(542)
+calls=2 0 
+0 42
+0 14
+
+fn=(1854)
+0 4
+
+fn=(276) 0x00000033422b6160
+0 1
+
+fn=(304) 0x000000334227d3d0
+0 49
+
+fn=(500)
+0 112
+
+fn=(608) std::__timepunct<wchar_t>::_M_initialize_timepunct(__locale_struct*)
+0 9
+cfn=(456)
+calls=1 0 
+0 7
+0 96
+
+fn=(708) std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > > const& std::use_facet<std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > > >(std::locale const&)
+0 3196
+cfn=(482)
+calls=799 0 
+0 3995
+0 8789
+cfn=(666)
+calls=799 0 
+0 62322
+0 3196
+
+fn=(792) std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, std::allocator<char> const&)
+0 852
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=71 0 
+0 1219
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1175
+0 355
+cfn=(800) 0x000000334229cdb0
+calls=71 0 
+0 71719
+0 426
+
+fn=(800)
+0 2370
+cfn=(810) std::string::_Rep::_S_create(unsigned long, unsigned long, std::allocator<char> const&)
+calls=142 0 
+0 82318
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 847
+0 972
+cob=(3)
+cfi=(3)
+cfn=(880)
+calls=101 0 
+0 1983
+0 2269
+
+fn=(810)
+0 18182
+cfn=(816) operator new(unsigned long)
+calls=404 0 
+0 50012
+0 1039
+cfn=(816)
+calls=1039 0 
+0 230084
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 639
+0 5772
+
+fn=(980) std::string::reserve(unsigned long)
+0 14608
+cfn=(986) std::string::_Rep::_M_clone(std::allocator<char> const&, unsigned long)
+calls=913 0 
+0 207619
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 845
+0 10896
+cfn=(900) std::string::_Rep::_M_destroy(std::allocator<char> const&)
+calls=205 0 
+0 17505
+0 2414
+
+fn=(992) std::basic_streambuf<char, std::char_traits<char> >::sbumpc()
+0 805
+
+fn=(1018) std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::underflow()
+0 808
+cfn=(1024) std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::_M_update_egptr()
+calls=101 0 
+0 507
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1204
+0 303
+
+fn=(1138) std::basic_filebuf<char, std::char_traits<char> >::is_open() const
+0 33
+cfn=(1092)
+calls=11 0 
+0 33
+0 22
+
+fn=(1174) std::ctype<char>::do_widen(char) const
+0 2
+
+fn=(1338) std::__basic_file<char>::~__basic_file()
+0 11
+cfn=(1286) std::__basic_file<char>::close()
+calls=11 0 
+0 176
+
+fn=(1364) std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*)
+0 6930
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=770 0 
+0 14410
+0 3080
+cfn=(1370) std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)
+calls=770 0 
+0 130315
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1292
+0 3850
+
+fn=(1540) 0x000000334229cf80
+0 2475
+cfn=(810)
+calls=165 0 
+0 21019
+0 3300
+
+fn=(1612) std::_Rb_tree_increment(std::_Rb_tree_node_base const*)
+0 79
+cfn=(1358) std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+calls=79 0 
+0 1068
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1017
+
+fn=(1798) std::basic_ostream<wchar_t, std::char_traits<wchar_t> >::flush()
+0 30
+cfn=(1800) __gnu_cxx::stdio_sync_filebuf<wchar_t, std::char_traits<wchar_t> >::sync()
+calls=3 0 
+0 168
+0 18
+
+fn=(494)
+0 410
+
+fn=(602)
+0 13
+cfn=(444)
+calls=1 0 
+0 2
+0 4
+cfn=(608)
+calls=1 0 
+0 112
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1221
+0 3
+
+fn=(714) std::basic_ios<wchar_t, std::char_traits<wchar_t> >::init(std::basic_streambuf<wchar_t, std::char_traits<wchar_t> >*)
+0 24
+cfn=(636) std::ios_base::_M_init()
+calls=4 0 
+0 316
+0 12
+cfn=(720) std::basic_ios<wchar_t, std::char_traits<wchar_t> >::_M_cache_locale(std::locale const&)
+calls=4 0 
+0 9937
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1210
+0 52
+
+fn=(726) bool std::has_facet<std::ctype<wchar_t> >(std::locale const&)
+0 16
+cfn=(482)
+calls=4 0 
+0 20
+0 44
+cfn=(666)
+calls=4 0 
+0 312
+0 16
+
+fn=(756) std::num_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > > const& std::use_facet<std::num_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > > >(std::locale const&)
+0 16
+cfn=(482)
+calls=4 0 
+0 20
+0 44
+cfn=(666)
+calls=4 0 
+0 312
+0 16
+
+fn=(816)
+0 20835
+cob=(3)
+cfi=(3)
+cfn=(822)
+calls=2315 0 
+0 391087
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1224
+0 13890
+
+fn=(968) std::istream::sentry::sentry(std::istream&, bool)
+0 9446
+cfn=(1030) std::basic_ios<char, std::char_traits<char> >::clear(std::_Ios_Iostate)
+calls=105 0 
+0 840
+
+fn=(1086) std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode)
+0 154
+cfn=(1092)
+calls=11 0 
+0 33
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 899
+0 176
+cfn=(1098) std::__basic_file<char>::open(char const*, std::_Ios_Openmode, int)
+calls=11 0 
+0 7465
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1019
+0 22
+cfn=(1138)
+calls=11 0 
+0 88
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1045
+0 44
+cfn=(1144) std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer()
+calls=11 0 
+0 30415
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1225
+0 66
+cfn=(1156) std::basic_filebuf<char, std::char_traits<char> >::_M_set_buffer(long)
+calls=11 0 
+0 165
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1139
+0 77
+
+fn=(1150) operator new[](unsigned long)
+0 30
+cfn=(816)
+calls=15 0 
+0 30364
+0 30
+
+fn=(1170) std::ctype<char>::_M_widen_init() const
+0 1041
+cfn=(1172) std::ctype<char>::do_widen(char const*, char const*, char*) const
+calls=1 0 
+0 121
+0 270
+
+fn=(1262) std::basic_filebuf<char, std::char_traits<char> >::close()
+0 136
+cfn=(1092)
+calls=17 0 
+0 51
+0 164
+cfn=(1268) std::basic_filebuf<char, std::char_traits<char> >::_M_terminate_output()
+calls=11 0 
+0 521
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1161
+0 66
+cfn=(1274) std::basic_filebuf<char, std::char_traits<char> >::_M_destroy_internal_buffer()
+calls=11 0 
+0 2237
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1216
+0 154
+cfn=(1286)
+calls=11 0 
+0 7151
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 880
+0 44
+
+fn=(1408) std::ostream::operator<<(int)
+0 7420
+cfn=(1414)
+calls=742 0 
+0 308951
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 807
+
+fn=(1570) std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_ostringstream()
+0 6270
+cfn=(648) std::locale::~locale()
+calls=285 0 
+0 3420
+0 3135
+cfn=(1040) std::ios_base::~ios_base()
+calls=285 0 
+0 16530
+0 2130
+cfn=(900)
+calls=165 0 
+0 20913
+0 825
+
+fn=(348) 0x000000334225f5b0
+0 1
+
+fn=(506)
+0 112
+
+fn=(524)
+0 11
+cfn=(456)
+calls=1 0 
+0 7
+0 2
+cfn=(444)
+calls=1 0 
+0 2
+0 4
+
+fn=(584)
+0 345
+
+fn=(648)
+0 19164
+
+fn=(688) bool std::has_facet<std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > > >(std::locale const&)
+0 3196
+cfn=(482)
+calls=799 0 
+0 3995
+0 8789
+cfn=(666)
+calls=799 0 
+0 62322
+0 3196
+
+fn=(690) __cxxabiv1::__si_class_type_info::__do_dyncast(long, __cxxabiv1::__class_type_info::__sub_kind, __cxxabiv1::__class_type_info const*, void const*, __cxxabiv1::__class_type_info const*, void const*, __cxxabiv1::__class_type_info::__dyncast_result&) const
+0 116712
+
+fn=(744) std::num_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > > const& std::use_facet<std::num_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > > >(std::locale const&)
+0 16
+cfn=(482)
+calls=4 0 
+0 20
+0 44
+cfn=(666)
+calls=4 0 
+0 312
+0 16
+
+fn=(922) std::string::find(char, unsigned long) const
+0 10
+cob=(3)
+cfi=(3)
+cfn=(928)
+calls=1 0 
+0 33
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1164
+0 5
+
+fn=(948) std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, unsigned long, std::allocator<char> const&)
+0 808
+cfn=(800)
+calls=101 0 
+0 19040
+0 404
+
+fn=(1100) 0x00000033422ba370
+0 110
+
+fn=(1176) std::basic_filebuf<char, std::char_traits<char> >::underflow()
+0 504
+cfn=(1178) std::codecvt<char, char, __mbstate_t>::do_always_noconv() const
+calls=14 0 
+0 28
+0 84
+cfn=(1184) std::__basic_file<char>::xsgetn(char*, long)
+calls=14 0 
+0 3676
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 891
+0 63
+cfn=(1156)
+calls=7 0 
+0 105
+0 56
+cfn=(1156)
+calls=7 0 
+0 112
+0 49
+
+fn=(1256) std::_Rb_tree_rotate_left(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*&)
+0 3118
+
+fn=(1430) 0x000000334227d680
+0 15744
+
+fn=(1516) std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::overflow(int)
+0 6105
+cfn=(980)
+calls=165 0 
+0 55826
+0 3135
+cfn=(1522) std::string::swap(std::string&)
+calls=165 0 
+0 1815
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 711
+0 1155
+cfn=(956) std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::_M_sync(char*, unsigned long, unsigned long)
+calls=165 0 
+0 4455
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1142
+0 1650
+
+fn=(1622)
+0 21042
+cfn=(1178)
+calls=1503 0 
+0 3006
+0 37591
+cfn=(1514) std::basic_streambuf<char, std::char_traits<char> >::xsputn(char const*, long)
+calls=1503 0 
+0 80566
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1080
+
+fn=(1672) std::string::_M_leak_hard()
+0 588
+cfn=(874)
+calls=42 0 
+0 9066
+0 210
+
+fn=(1842)
+0 10
+cob=(3)
+cfi=(3)
+cfn=(1830)
+calls=1 0 
+0 117
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1292
+0 13
+
+fn=(1852)
+0 4
+
+fn=(278) 0x00000033422a02b0
+0 49
+
+fn=(418) std::ios_base::Init::Init()
+0 34
+cfn=(424) std::locale::locale()
+calls=1 0 
+0 56345
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 722
+0 16
+cfn=(424)
+calls=1 0 
+0 30
+0 14
+cfn=(424)
+calls=1 0 
+0 30
+0 6
+cfn=(624) std::ios_base::ios_base()
+calls=1 0 
+0 88
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 740
+0 15
+cfn=(630) std::basic_ios<char, std::char_traits<char> >::init(std::basic_streambuf<char, std::char_traits<char> >*)
+calls=1 0 
+0 13645
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1221
+0 3
+cfn=(624)
+calls=1 0 
+0 88
+0 16
+cfn=(630)
+calls=1 0 
+0 837
+0 3
+cfn=(624)
+calls=1 0 
+0 88
+0 14
+cfn=(630)
+calls=1 0 
+0 837
+0 3
+cfn=(624)
+calls=1 0 
+0 88
+0 14
+cfn=(630)
+calls=1 0 
+0 837
+0 16
+cfn=(424)
+calls=1 0 
+0 30
+0 16
+cfn=(424)
+calls=1 0 
+0 30
+0 14
+cfn=(424)
+calls=1 0 
+0 30
+0 6
+cfn=(624)
+calls=1 0 
+0 88
+0 15
+cfn=(714)
+calls=1 0 
+0 9322
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1197
+0 3
+cfn=(624)
+calls=1 0 
+0 88
+0 16
+cfn=(714)
+calls=1 0 
+0 743
+0 3
+cfn=(624)
+calls=1 0 
+0 88
+0 14
+cfn=(714)
+calls=1 0 
+0 743
+0 3
+cfn=(624)
+calls=1 0 
+0 88
+0 14
+cfn=(714)
+calls=1 0 
+0 743
+0 12
+
+fn=(464) std::locale::facet::_S_create_c_locale(__locale_struct*&, char const*, __locale_struct*)
+0 4
+cob=(3)
+cfi=(3)
+cfn=(470)
+calls=1 0 
+0 42
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1252
+0 5
+
+fn=(530)
+0 11
+cfn=(456)
+calls=1 0 
+0 7
+0 4
+cfn=(536) std::ctype<wchar_t>::_M_initialize_ctype()
+calls=1 0 
+0 22179
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 911
+0 3
+
+fn=(564) std::ctype<wchar_t>::_M_convert_to_wmask(unsigned short) const
+0 81
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 120
+0 13
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 255
+0 17
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 363
+0 3
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 222
+0 3
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 339
+0 3
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 92
+0 3
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 163
+0 3
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 78
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1244
+0 3
+cob=(3)
+cfi=(3)
+cfn=(570)
+calls=1 0 
+0 153
+
+fn=(624)
+0 23490
+cfn=(424)
+calls=405 0 
+0 12150
+
+fn=(660) bool std::has_facet<std::ctype<char> >(std::locale const&)
+0 3196
+cfn=(482)
+calls=799 0 
+0 3995
+0 8789
+cfn=(666)
+calls=799 0 
+0 101060
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 729
+0 3196
+
+fn=(900)
+0 1439
+cfn=(906) operator delete(void*)
+calls=1439 0 
+0 130645
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 640
+
+fn=(962) std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char)
+0 4920
+cfn=(968)
+calls=328 0 
+0 10286
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 764
+0 2262
+cfn=(1030)
+calls=213 0 
+0 1704
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1116
+0 4290
+cfn=(874)
+calls=223 0 
+0 9341
+0 3879
+cfn=(992)
+calls=115 0 
+0 805
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1053
+0 5006
+cob=(3)
+cfi=(3)
+cfn=(928)
+calls=204 0 
+0 5169
+0 1836
+cfn=(974) std::string::append(char const*, unsigned long)
+calls=204 0 
+0 61531
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 730
+0 1907
+cfn=(980)
+calls=16 0 
+0 3923
+0 555
+cfn=(1176)
+calls=4 0 
+0 432
+cfn=(1018)
+calls=101 0 
+0 2822
+0 240
+cfn=(1176)
+calls=10 0 
+0 5136
+0 329
+
+fn=(986)
+0 11605
+cfn=(810)
+calls=1055 0 
+0 191655
+0 17270
+cob=(3)
+cfi=(3)
+cfn=(880)
+calls=610 0 
+0 12507
+0 5560
+
+fn=(1024)
+0 507
+
+fn=(1030)
+0 2632
+
+fn=(1040)
+0 3176
+cfn=(1046)
+calls=397 0 
+0 4764
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 996
+0 794
+cfn=(1052) std::ios_base::_M_dispose_callbacks()
+calls=397 0 
+0 6352
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 942
+0 3176
+cfn=(648)
+calls=397 0 
+0 4764
+
+fn=(1172)
+0 5
+cob=(3)
+cfi=(3)
+cfn=(880)
+calls=1 0 
+0 113
+0 3
+
+fn=(1448)
+0 16
+cob=(3)
+cfi=(3)
+cfn=(1454)
+calls=2 0 
+0 362
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1147
+
+fn=(1514)
+0 25708
+cfn=(1628)
+calls=4 0 
+0 216
+cfn=(1516)
+calls=165 0 
+0 75994
+0 24872
+cob=(3)
+cfi=(3)
+cfn=(880)
+calls=1502 0 
+0 27705
+0 7510
+
+fn=(1532) std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >::str() const
+0 3135
+cfn=(1538) std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<char*>(char*, char*, std::allocator<char> const&)
+calls=165 0 
+0 28774
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 817
+0 495
+cfn=(1210) std::string::assign(std::string const&)
+calls=165 0 
+0 4620
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 796
+0 2970
+
+fn=(1576) std::string::compare(char const*) const
+0 240
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=30 0 
+0 420
+0 731
+
+fn=(1644) std::basic_filebuf<char, std::char_traits<char> >::_M_convert_to_external(char*, long)
+0 1007
+cfn=(1178)
+calls=53 0 
+0 106
+0 848
+cfn=(1650) std::__basic_file<char>::xsputn(char const*, long)
+calls=53 0 
+0 4062
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 884
+0 159
+
+fn=(1718) std::basic_ofstream<char, std::char_traits<char> >::~basic_ofstream()
+0 72
+cfn=(1262)
+calls=4 0 
+0 1399
+0 8
+cfn=(1338)
+calls=4 0 
+0 68
+0 20
+cfn=(648)
+calls=4 0 
+0 48
+0 64
+cfn=(1040)
+calls=4 0 
+0 232
+
+fn=(1732) std::ostream& std::ostream::_M_insert<double>(double)
+0 24
+cfn=(1376)
+calls=2 0 
+0 42
+0 44
+cfn=(1734)
+calls=2 0 
+0 8400
+0 38
+
+fn=(1792)
+0 7
+cfn=(1468) std::ostream::flush()
+calls=1 0 
+0 72
+0 2
+cfn=(1468)
+calls=1 0 
+0 72
+0 2
+cfn=(1468)
+calls=1 0 
+0 72
+0 2
+cfn=(1798)
+calls=1 0 
+0 72
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1034
+0 2
+cfn=(1798)
+calls=1 0 
+0 72
+0 2
+cfn=(1798)
+calls=1 0 
+0 72
+0 7
+
+fn=(1800)
+0 6
+cob=(3)
+cfi=(3)
+cfn=(1476)
+calls=3 0 
+0 162
+
+fn=(264) 0x00000033422bb470
+0 11
+
+fn=(274) 0x00000033422bad80
+0 52
+
+fn=(424)
+0 11277
+cfn=(426) 0x0000003342265b60
+calls=1611 0 
+0 69203
+0 24165
+
+fn=(450)
+0 14
+cfn=(456)
+calls=1 0 
+0 2470
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 919
+0 94
+
+fn=(458) 0x0000003342263ac0
+0 4
+cfn=(464)
+calls=1 0 
+0 1303
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1154
+
+fn=(488)
+0 11
+cfn=(456)
+calls=1 0 
+0 7
+0 4
+
+fn=(518) std::__timepunct<char>::_M_initialize_timepunct(__locale_struct*)
+0 10
+cfn=(456)
+calls=1 0 
+0 7
+0 97
+
+fn=(630)
+0 4794
+cfn=(636)
+calls=799 0 
+0 64632
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 810
+0 2397
+cfn=(654) std::basic_ios<char, std::char_traits<char> >::_M_cache_locale(std::locale const&)
+calls=799 0 
+0 597365
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1186
+0 10387
+
+fn=(666)
+0 130734
+cfn=(690)
+calls=3242 0 
+0 116712
+cfn=(668) __cxxabiv1::__vmi_class_type_info::__do_dyncast(long, __cxxabiv1::__class_type_info::__sub_kind, __cxxabiv1::__class_type_info const*, void const*, __cxxabiv1::__class_type_info const*, void const*, __cxxabiv1::__class_type_info::__dyncast_result&) const
+calls=1600 0 
+0 133985
+0 72630
+
+fn=(702) bool std::has_facet<std::num_get<char, std::istreambuf_iterator<char, std::char_traits<char> > > >(std::locale const&)
+0 3196
+cfn=(482)
+calls=799 0 
+0 3995
+0 8789
+cfn=(666)
+calls=799 0 
+0 62322
+0 3196
+
+fn=(720)
+0 28
+cfn=(726)
+calls=4 0 
+0 408
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 928
+0 16
+cfn=(732)
+calls=4 0 
+0 408
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 955
+0 12
+cfn=(738) bool std::has_facet<std::num_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t> > > >(std::locale const&)
+calls=4 0 
+0 408
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1350
+0 16
+cfn=(744)
+calls=4 0 
+0 408
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1401
+0 12
+cfn=(750) bool std::has_facet<std::num_get<wchar_t, std::istreambuf_iterator<wchar_t, std::char_traits<wchar_t> > > >(std::locale const&)
+calls=4 0 
+0 408
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1342
+0 16
+cfn=(756)
+calls=4 0 
+0 408
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1393
+0 20
+
+fn=(956)
+0 6583
+
+fn=(1012) std::basic_string<char, std::char_traits<char>, std::allocator<char> >::~basic_string()
+0 24957
+cfn=(900)
+calls=963 0 
+0 83664
+0 9007
+
+fn=(1052)
+0 6352
+
+fn=(1068) std::__basic_file<char>::__basic_file(pthread_mutex_t*)
+0 33
+
+fn=(1184)
+0 140
+cfn=(1190) std::__basic_file<char>::fd()
+calls=14 0 
+0 1290
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 821
+0 56
+cob=(3)
+cfi=(3)
+cfn=(1202)
+calls=14 0 
+0 98
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1131
+0 140
+
+fn=(1190)
+0 134
+cob=(3)
+cfi=(3)
+cfn=(1196)
+calls=67 0 
+0 469
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1164
+
+fn=(1210)
+0 6176
+cfn=(900)
+calls=5 0 
+0 435
+0 1365
+
+fn=(1224) std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+0 25265
+cfn=(1256)
+calls=139 0 
+0 2024
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1097
+0 35
+cfn=(1256)
+calls=7 0 
+0 106
+0 814
+cfn=(1606) std::_Rb_tree_rotate_right(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*&)
+calls=7 0 
+0 117
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1080
+0 285
+cfn=(1606)
+calls=57 0 
+0 967
+0 149
+cfn=(1606)
+calls=7 0 
+0 120
+0 777
+cfn=(1256)
+calls=57 0 
+0 988
+0 114
+
+fn=(1358)
+0 6201
+
+fn=(1440) std::basic_ostream<char, std::char_traits<char> >& std::endl<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&)
+0 75
+cfn=(1446)
+calls=5 0 
+0 1796
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 676
+0 25
+cfn=(1468)
+calls=5 0 
+0 1846
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 702
+
+fn=(1522)
+0 1815
+
+fn=(1538)
+0 1320
+cfn=(1540)
+calls=165 0 
+0 26794
+0 660
+
+fn=(1564) std::string::append(std::string const&)
+0 3855
+cfn=(980)
+calls=165 0 
+0 44032
+0 4590
+
+fn=(1594) std::_Rb_tree_decrement(std::_Rb_tree_node_base const*)
+0 171
+cfn=(1600) std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
+calls=171 0 
+0 3088
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1057
+
+fn=(1606)
+0 1204
+
+fn=(1628)
+0 1177
+cfn=(1644)
+calls=53 0 
+0 7066
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1214
+0 265
+cfn=(1156)
+calls=53 0 
+0 1007
+0 415
+cfn=(1156)
+calls=4 0 
+0 76
+0 138
+
+fn=(456)
+0 83
+cfn=(458)
+calls=1 0 
+0 2461
+0 3
+
+fn=(482)
+0 28372
+
+fn=(536)
+0 10
+cob=(3)
+cfi=(3)
+cfn=(542)
+calls=1 0 
+0 21
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1230
+0 898
+cob=(3)
+cfi=(3)
+cfn=(548)
+calls=128 0 
+0 2432
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1156
+0 260
+cob=(3)
+cfi=(3)
+cfn=(554)
+calls=1 0 
+0 20
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1139
+0 510
+cob=(3)
+cfi=(3)
+cfn=(554)
+calls=255 0 
+0 9196
+0 1091
+cfn=(564)
+calls=8 0 
+0 2408
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 920
+0 16
+cfn=(564)
+calls=4 0 
+0 750
+0 99
+cob=(3)
+cfi=(3)
+cfn=(542)
+calls=1 0 
+0 21
+0 2
+
+fn=(590)
+0 108
+
+fn=(696) std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > > const& std::use_facet<std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > > >(std::locale const&)
+0 3196
+cfn=(482)
+calls=799 0 
+0 3995
+0 8789
+cfn=(666)
+calls=799 0 
+0 62322
+0 3196
+
+fn=(750)
+0 16
+cfn=(482)
+calls=4 0 
+0 20
+0 44
+cfn=(666)
+calls=4 0 
+0 312
+0 16
+
+fn=(862) std::string::assign(char const*, unsigned long)
+0 774
+cfn=(868)
+calls=36 0 
+0 12901
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 846
+
+fn=(874)
+0 7027
+cfn=(810)
+calls=81 0 
+0 10736
+0 6278
+cob=(3)
+cfi=(3)
+cfn=(880)
+calls=42 0 
+0 792
+0 552
+cfn=(900)
+calls=1 0 
+0 1847
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 847
+0 185
+
+fn=(974)
+0 13428
+cfn=(980)
+calls=425 0 
+0 120168
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 720
+0 2948
+cob=(3)
+cfi=(3)
+cfn=(880)
+calls=199 0 
+0 3835
+0 4078
+
+fn=(1074) bool std::has_facet<std::codecvt<char, char, __mbstate_t> >(std::locale const&)
+0 44
+cfn=(482)
+calls=11 0 
+0 55
+0 121
+cfn=(666)
+calls=11 0 
+0 858
+0 44
+
+fn=(1098)
+0 88
+cfn=(1100)
+calls=11 0 
+0 110
+0 55
+cfn=(1092)
+calls=11 0 
+0 33
+0 55
+cob=(3)
+cfi=(3)
+cfn=(1110)
+calls=11 0 
+0 5832
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1171
+0 121
+
+fn=(1246) std::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >::~basic_istringstream()
+0 2200
+cfn=(648)
+calls=100 0 
+0 1200
+0 1200
+cfn=(1040)
+calls=100 0 
+0 5800
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 764
+0 1000
+cfn=(900)
+calls=100 0 
+0 8360
+0 500
+
+fn=(1286)
+0 110
+cfn=(1092)
+calls=22 0 
+0 66
+0 165
+cob=(3)
+cfi=(3)
+cfn=(1292)
+calls=11 0 
+0 33
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1316
+0 44
+cob=(3)
+cfi=(3)
+cfn=(1298)
+calls=11 0 
+0 4325
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1180
+0 88
+
+fn=(1370)
+0 13020
+cfn=(1376)
+calls=930 0 
+0 19530
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 755
+0 29760
+cfn=(1622)
+calls=925 0 
+0 88943
+cfn=(1378)
+calls=5 0 
+0 3557
+0 2790
+
+fn=(1468)
+0 570
+cfn=(1638)
+calls=52 0 
+0 11617
+cfn=(1470) __gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::sync()
+calls=5 0 
+0 1451
+0 342
+
+fn=(1470)
+0 10
+cob=(3)
+cfi=(3)
+cfn=(1476)
+calls=5 0 
+0 270
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1171
+
+fn=(1650)
+0 848
+cob=(3)
+cfi=(3)
+cfn=(1460)
+calls=53 0 
+0 371
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1147
+0 848
+cfn=(1190)
+calls=53 0 
+0 477
+0 371
+
+fn=(1696) std::basic_ofstream<char, std::char_traits<char> >::close()
+0 4
+cfn=(1262)
+calls=1 0 
+0 795
+0 4
+
+fn=(1746)
+0 54
+
+fn=(254)
+0 6
+
+fn=(444)
+0 10
+
+fn=(512)
+0 13
+cfn=(444)
+calls=1 0 
+0 2
+0 4
+cfn=(518)
+calls=1 0 
+0 114
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1171
+0 3
+
+fn=(578)
+0 11
+cfn=(456)
+calls=1 0 
+0 7
+0 4
+
+fn=(636)
+0 7227
+cfn=(424)
+calls=803 0 
+0 24090
+0 2409
+cfn=(642)
+calls=803 0 
+0 15257
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 765
+0 1606
+cfn=(648)
+calls=803 0 
+0 9636
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 746
+0 3212
+
+fn=(654)
+0 5593
+cfn=(660)
+calls=799 0 
+0 120965
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 952
+0 3196
+cfn=(682)
+calls=799 0 
+0 119051
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 989
+0 2397
+cfn=(688)
+calls=799 0 
+0 81498
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1350
+0 3196
+cfn=(696)
+calls=799 0 
+0 81498
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1369
+0 2397
+cfn=(702)
+calls=799 0 
+0 81498
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1342
+0 3196
+cfn=(708)
+calls=799 0 
+0 81498
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1385
+0 3995
+
+fn=(738)
+0 16
+cfn=(482)
+calls=4 0 
+0 20
+0 44
+cfn=(666)
+calls=4 0 
+0 312
+0 16
+
+fn=(1144)
+0 88
+cfn=(1150)
+calls=11 0 
+0 29636
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 647
+0 44
+
+fn=(1156)
+0 1465
+
+fn=(1178)
+0 3148
+
+fn=(1230) std::string::compare(std::string const&) const
+0 14291
+
+fn=(1268)
+0 350
+cfn=(1178)
+calls=4 0 
+0 8
+0 12
+cfn=(1628)
+calls=1 0 
+0 149
+0 2
+
+fn=(1274)
+0 88
+cfn=(1280) operator delete[](void*)
+calls=11 0 
+0 1396
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 632
+0 121
+
+fn=(1328) std::basic_filebuf<char, std::char_traits<char> >::~basic_filebuf()
+0 56
+cfn=(1262)
+calls=7 0 
+0 1989
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1042
+0 14
+cfn=(1338)
+calls=7 0 
+0 119
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 812
+0 56
+cfn=(648)
+calls=7 0 
+0 84
+
+fn=(1376)
+0 36330
+
+fn=(1378)
+0 40
+cob=(3)
+cfi=(3)
+cfn=(1384)
+calls=8 0 
+0 2839
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1155
+
+fn=(1678) std::string::append(unsigned long, char)
+0 4686
+cfn=(980)
+calls=142 0 
+0 29938
+0 2130
+
+fn=(248)
+0 6
+
+fn=(260)
+0 11
+cfn=(264)
+calls=1 0 
+0 11
+0 16
+cfn=(352) 0x0000003342258170
+calls=1 0 
+0 57
+cfn=(350) 0x000000334225bcc0
+calls=1 0 
+0 1
+cfn=(348)
+calls=1 0 
+0 1
+cfn=(330) 0x0000003342269d60
+calls=1 0 
+0 1397
+cfn=(304)
+calls=1 0 
+0 49
+cfn=(278)
+calls=1 0 
+0 49
+cfn=(276)
+calls=1 0 
+0 1
+cfn=(274)
+calls=1 0 
+0 52
+0 31
+
+fn=(330)
+0 8
+cob=(3)
+cfi=(3)
+cfn=(342)
+calls=1 0 
+0 60
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1260
+0 7
+cob=(3)
+cfi=(3)
+cfn=(342)
+calls=1 0 
+0 62
+
+fn=(350)
+0 1
+
+fn=(352)
+0 57
+
+fn=(426)
+0 5
+cfn=(438)
+calls=1 0 
+0 55502
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 802
+0 12894
+
+fn=(476)
+0 364
+cfn=(482)
+calls=28 0 
+0 392
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 794
+0 6328
+
+fn=(668)
+0 68800
+cob=(3)
+cfi=(3)
+cfn=(676)
+calls=1600 0 
+0 38400
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1185
+0 25600
+
+fn=(906)
+0 6879
+cob=(3)
+cfi=(3)
+cfn=(912)
+calls=2293 0 
+0 196963
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1124
+
+fn=(1004) std::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::string const&)
+0 21077
+cfn=(986)
+calls=142 0 
+0 30978
+0 7003
+
+fn=(1062) std::basic_filebuf<char, std::char_traits<char> >::basic_filebuf()
+0 187
+cfn=(424)
+calls=11 0 
+0 330
+0 121
+cfn=(1068)
+calls=11 0 
+0 33
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 981
+0 220
+cfn=(1074)
+calls=11 0 
+0 1122
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1072
+0 44
+cfn=(1080) std::codecvt<char, char, __mbstate_t> const& std::use_facet<std::codecvt<char, char, __mbstate_t> >(std::locale const&)
+calls=11 0 
+0 1122
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1107
+0 55
+
+fn=(1080)
+0 44
+cfn=(482)
+calls=11 0 
+0 55
+0 121
+cfn=(666)
+calls=11 0 
+0 858
+0 44
+
+fn=(1280)
+0 11
+cfn=(906)
+calls=11 0 
+0 1385
+
+fn=(1322) std::basic_ifstream<char, std::char_traits<char> >::~basic_ifstream()
+0 84
+cfn=(1328)
+calls=7 0 
+0 4172
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1006
+0 105
+cfn=(1040)
+calls=7 0 
+0 406
+
+fn=(1422)
+0 16368
+cfn=(1424)
+calls=744 0 
+0 20832
+0 14368
+cfn=(1430)
+calls=215 0 
+0 4635
+0 3703
+cfn=(1430)
+calls=529 0 
+0 11109
+0 20832
+cfn=(1622)
+calls=577 0 
+0 54248
+cfn=(1514)
+calls=165 0 
+0 81439
+cfn=(1378)
+calls=2 0 
+0 296
+0 15293
+
+fn=(1600)
+0 3088
+
+ob=(8)
+fl=(8)
+fn=(382)
+0 11
+cob=(3)
+cfi=(3)
+cfn=(390)
+calls=1 0 
+0 2735666
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1332
+
+fn=(1216) std::_Rb_tree<std::string, std::pair<std::string const, int>, std::_Select1st<std::pair<std::string const, int> >, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >::_M_insert_unique(std::pair<std::string const, int> const&)
+0 69
+cfn=(1218) std::_Rb_tree<std::string, std::pair<std::string const, int>, std::_Select1st<std::pair<std::string const, int> >, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<std::string const, int> const&)
+calls=3 0 
+0 2527
+0 12
+
+fn=(1488) std::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)
+0 18
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=3 0 
+0 60
+0 6
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=3 0 
+0 42
+0 12
+cob=(7)
+cfi=(7)
+cfn=(974)
+calls=3 0 
+0 932
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 962
+0 15
+
+fn=(1712) std::_Rb_tree<std::string, std::pair<std::string const, std::string>, std::_Select1st<std::pair<std::string const, std::string> >, std::less<std::string>, std::allocator<std::pair<std::string const, std::string> > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<std::string const, std::string> const&)
+0 87
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=1 0 
+0 186
+0 12
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=6 0 
+0 1080
+0 49
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=7 0 
+0 140
+0 21
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=7 0 
+0 105
+0 35
+cob=(7)
+cfi=(7)
+cfn=(1224)
+calls=7 0 
+0 392
+0 115
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=6 0 
+0 143
+0 12
+
+fn=(402)
+0 6
+
+fn=(994) std::vector<std::string, std::allocator<std::string> >::_M_insert_aux(__gnu_cxx::__normal_iterator<std::string*, std::vector<std::string, std::allocator<std::string> > >, std::string const&)
+0 382
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=17 0 
+0 3364
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 787
+0 170
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=17 0 
+0 340
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 914
+0 102
+cfn=(1006) std::string* std::__uninitialized_move_a<std::string*, std::string*, std::allocator<std::string> >(std::string*, std::string*, std::string*, std::allocator<std::string>&)
+calls=17 0 
+0 4215
+0 102
+cfn=(1006)
+calls=17 0 
+0 289
+0 158
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=14 0 
+0 210
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 834
+0 345
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=115 0 
+0 1725
+0 320
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=14 0 
+0 1303
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 795
+0 407
+
+fn=(1006)
+0 1027
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=129 0 
+0 2580
+0 897
+
+fn=(1214) std::_Rb_tree<std::string, std::pair<std::string const, int>, std::_Select1st<std::pair<std::string const, int> >, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<std::string const, int> >, std::pair<std::string const, int> const&)
+0 5813
+cob=(7)
+cfi=(7)
+cfn=(1594)
+calls=137 0 
+0 2669
+0 3880
+cfn=(1218)
+calls=43 0 
+0 12463
+0 996
+cfn=(1216)
+calls=3 0 
+0 2608
+0 43
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=10 0 
+0 214
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 994
+0 70
+cfn=(1218)
+calls=10 0 
+0 4329
+0 495
+cfn=(1218)
+calls=97 0 
+0 29002
+0 97
+
+fn=(1682) std::_Rb_tree<int, std::pair<int const, int*>, std::_Select1st<std::pair<int const, int*> >, std::less<int>, std::allocator<std::pair<int const, int*> > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<int const, int*> >, std::pair<int const, int*> const&)
+0 91
+cfn=(1684) std::_Rb_tree<int, std::pair<int const, int*>, std::_Select1st<std::pair<int const, int*> >, std::less<int>, std::allocator<std::pair<int const, int*> > >::_M_insert_unique(std::pair<int const, int*> const&)
+calls=1 0 
+0 312
+0 13
+cfn=(1686) std::_Rb_tree<int, std::pair<int const, int*>, std::_Select1st<std::pair<int const, int*> >, std::less<int>, std::allocator<std::pair<int const, int*> > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<int const, int*> const&)
+calls=3 0 
+0 910
+0 3
+
+fn=(1808)
+0 18
+
+fn=(396)
+0 6
+
+fn=(408)
+0 11
+cfn=(412) global constructors keyed to encodeGraphlet(std::vector<TEvent, std::allocator<TEvent> >*)
+calls=1 0 
+0 91453
+0 7
+
+fn=(930) split(std::string const&, char)
+0 16
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=1 0 
+0 88
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 979
+0 19
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=1 0 
+0 837
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1810
+0 10
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=1 0 
+0 837
+0 16
+cob=(7)
+cfi=(7)
+cfn=(424)
+calls=1 0 
+0 30
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 947
+0 7
+cob=(7)
+cfi=(7)
+cfn=(948)
+calls=1 0 
+0 330
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1002
+0 6
+cob=(7)
+cfi=(7)
+cfn=(956)
+calls=1 0 
+0 28
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1682
+0 3
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=1 0 
+0 837
+0 8
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=1 0 
+0 4569
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 2019
+0 16
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=4 0 
+0 4998
+0 22
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 15
+0 6
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 101
+0 3
+cob=(7)
+cfi=(7)
+cfn=(648)
+calls=1 0 
+0 12
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 971
+0 16
+cob=(7)
+cfi=(7)
+cfn=(1040)
+calls=1 0 
+0 1996
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1003
+0 25
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=1 0 
+0 20
+0 16
+cfn=(994)
+calls=3 0 
+0 4571
+0 3
+
+fn=(1504) encodeGraphlet(std::vector<TEvent, std::allocator<TEvent> >*)
+0 390
+cob=(7)
+cfi=(7)
+cfn=(792)
+calls=30 0 
+0 1800
+0 960
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=30 0 
+0 2640
+0 60
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=30 0 
+0 2640
+0 1080
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=60 0 
+0 50220
+0 660
+cob=(7)
+cfi=(7)
+cfn=(424)
+calls=60 0 
+0 1800
+0 360
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=60 0 
+0 50220
+0 120
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=60 0 
+0 5280
+0 1080
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=60 0 
+0 50220
+0 720
+cob=(7)
+cfi=(7)
+cfn=(424)
+calls=60 0 
+0 1800
+0 420
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=60 0 
+0 50220
+0 1977
+cfn=(1508) std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<int const, int> >, std::pair<int const, int> const&)
+calls=30 0 
+0 6995
+0 2168
+cfn=(1508)
+calls=45 0 
+0 9907
+0 550
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=60 0 
+0 5280
+0 1080
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=60 0 
+0 50220
+0 720
+cob=(7)
+cfi=(7)
+cfn=(424)
+calls=60 0 
+0 1800
+0 420
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=60 0 
+0 50220
+0 120
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=60 0 
+0 5280
+0 1080
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=60 0 
+0 50220
+0 720
+cob=(7)
+cfi=(7)
+cfn=(424)
+calls=60 0 
+0 1800
+0 420
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=60 0 
+0 50220
+0 2905
+cob=(7)
+cfi=(7)
+cfn=(1408)
+calls=60 0 
+0 46471
+0 2815
+cob=(7)
+cfi=(7)
+cfn=(1408)
+calls=60 0 
+0 43785
+0 300
+cob=(7)
+cfi=(7)
+cfn=(1532)
+calls=60 0 
+0 16302
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1570
+0 180
+cob=(7)
+cfi=(7)
+cfn=(1564)
+calls=60 0 
+0 17912
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 970
+0 120
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=60 0 
+0 6330
+0 300
+cob=(7)
+cfi=(7)
+cfn=(1532)
+calls=60 0 
+0 14460
+0 180
+cob=(7)
+cfi=(7)
+cfn=(1564)
+calls=60 0 
+0 11508
+0 120
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=60 0 
+0 6360
+0 120
+cob=(7)
+cfi=(7)
+cfn=(1570)
+calls=60 0 
+0 14733
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1586
+0 120
+cob=(7)
+cfi=(7)
+cfn=(1570)
+calls=60 0 
+0 14657
+0 120
+cob=(7)
+cfi=(7)
+cfn=(1570)
+calls=60 0 
+0 6420
+0 120
+cob=(7)
+cfi=(7)
+cfn=(1570)
+calls=60 0 
+0 6420
+0 690
+cob=(7)
+cfi=(7)
+cfn=(1576)
+calls=30 0 
+0 1391
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 994
+0 420
+cob=(7)
+cfi=(7)
+cfn=(1210)
+calls=30 0 
+0 840
+0 390
+cfn=(1508)
+calls=30 0 
+0 6990
+0 225
+cfn=(1508)
+calls=45 0 
+0 11090
+0 150
+cob=(7)
+cfi=(7)
+cfn=(1358)
+calls=75 0 
+0 975
+0 315
+cfn=(1578) std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, int> >*)
+calls=30 0 
+0 7835
+0 60
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=30 0 
+0 450
+0 923
+cob=(7)
+cfi=(7)
+cfn=(1612)
+calls=27 0 
+0 1386
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1459
+0 969
+
+fn=(1582) std::vector<int, std::allocator<int> >::_M_insert_aux(__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, int const&)
+0 2235
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=75 0 
+0 8309
+0 1125
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=75 0 
+0 3285
+0 600
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=75 0 
+0 1800
+0 270
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=45 0 
+0 3845
+0 1080
+
+fn=(1584) std::_Rb_tree<std::pair<int, std::string>, std::pair<std::pair<int, std::string> const, int>, std::_Select1st<std::pair<std::pair<int, std::string> const, int> >, std::less<std::pair<int, std::string> >, std::allocator<std::pair<std::pair<int, std::string> const, int> > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<std::pair<int, std::string> const, int> >, std::pair<std::pair<int, std::string> const, int> const&)
+0 605
+cfn=(1586) std::_Rb_tree<std::pair<int, std::string>, std::pair<std::pair<int, std::string> const, int>, std::_Select1st<std::pair<std::pair<int, std::string> const, int> >, std::less<std::pair<int, std::string> >, std::allocator<std::pair<std::pair<int, std::string> const, int> > >::_M_insert_unique(std::pair<std::pair<int, std::string> const, int> const&)
+calls=1 0 
+0 300
+0 405
+cob=(7)
+cfi=(7)
+cfn=(1594)
+calls=32 0 
+0 1611
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1459
+0 232
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=26 0 
+0 545
+0 216
+cfn=(1588) std::_Rb_tree<std::pair<int, std::string>, std::pair<std::pair<int, std::string> const, int>, std::_Select1st<std::pair<std::pair<int, std::string> const, int> >, std::less<std::pair<int, std::string> >, std::allocator<std::pair<std::pair<int, std::string> const, int> > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<std::pair<int, std::string> const, int> const&)
+calls=20 0 
+0 7922
+0 54
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=2 0 
+0 38
+0 16
+cfn=(1588)
+calls=2 0 
+0 788
+0 8
+cfn=(1588)
+calls=2 0 
+0 610
+0 74
+cfn=(1588)
+calls=14 0 
+0 5911
+0 174
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=32 0 
+0 670
+0 64
+
+fn=(1588)
+0 492
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=21 0 
+0 4552
+0 36
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=18 0 
+0 4670
+0 312
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=39 0 
+0 780
+0 273
+cob=(7)
+cfi=(7)
+cfn=(1224)
+calls=39 0 
+0 3453
+0 564
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=16 0 
+0 336
+0 32
+
+fn=(1720) std::_Rb_tree<std::string, std::pair<std::string const, std::string>, std::_Select1st<std::pair<std::string const, std::string> >, std::less<std::string>, std::allocator<std::pair<std::string const, std::string> > >::_M_erase(std::_Rb_tree_node<std::pair<std::string const, std::string> >*)
+0 53
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 101
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 106
+0 2
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=1 0 
+0 82
+0 8
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=2 0 
+0 212
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=2 0 
+0 212
+0 6
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=2 0 
+0 174
+0 12
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=2 0 
+0 212
+0 6
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=2 0 
+0 212
+0 4
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=2 0 
+0 174
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=2 0 
+0 212
+0 6
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=2 0 
+0 212
+0 4
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=2 0 
+0 169
+0 12
+
+fn=(1056) std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode) [clone .clone.1]
+0 84
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=7 0 
+0 616
+0 133
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=7 0 
+0 5859
+0 35
+cob=(7)
+cfi=(7)
+cfn=(1062)
+calls=7 0 
+0 5218
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1426
+0 21
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=7 0 
+0 5859
+0 28
+cob=(7)
+cfi=(7)
+cfn=(1086)
+calls=7 0 
+0 36279
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1770
+0 49
+cob=(7)
+cfi=(7)
+cfn=(1030)
+calls=7 0 
+0 56
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1642
+0 56
+
+fn=(1238) std::_Rb_tree<int, std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > >, std::_Select1st<std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > >, std::less<int>, std::allocator<std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > const&)
+0 51
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=1 0 
+0 207
+0 6
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=3 0 
+0 621
+0 124
+cob=(7)
+cfi=(7)
+cfn=(1224)
+calls=4 0 
+0 187
+0 64
+
+fn=(1340) std::vector<std::string, std::allocator<std::string> >::~vector()
+0 22
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=2 0 
+0 212
+0 88
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=44 0 
+0 4664
+0 152
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=2 0 
+0 204
+
+fn=(1502) graphletCountFromPrefix(TemporalNetwork*, std::vector<TEvent, std::allocator<TEvent> >*, std::map<std::string, int, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >*, std::map<std::pair<int, std::string>, int, std::less<std::pair<int, std::string> >, std::allocator<std::pair<std::pair<int, std::string> const, int> > >*, int, int, int)
+0 135
+cfn=(1504)
+calls=9 0 
+0 119632
+0 27
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=9 0 
+0 180
+0 162
+cfn=(1508)
+calls=9 0 
+0 2097
+0 45
+cfn=(1508)
+calls=9 0 
+0 1899
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1358)
+calls=18 0 
+0 243
+0 162
+cfn=(1580) std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_copy(std::_Rb_tree_node<std::pair<int const, int> > const*, std::_Rb_tree_node<std::pair<int const, int> >*)
+calls=9 0 
+0 2956
+0 315
+cob=(7)
+cfi=(7)
+cfn=(1358)
+calls=18 0 
+0 243
+0 180
+cfn=(1582)
+calls=18 0 
+0 5195
+0 45
+cfn=(1578)
+calls=9 0 
+0 1916
+0 740
+cfn=(1212) std::map<std::string, int, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >::operator[](std::string const&)
+calls=1 0 
+0 315
+0 469
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=18 0 
+0 360
+0 72
+cob=(7)
+cfi=(7)
+cfn=(974)
+calls=18 0 
+0 4751
+0 72
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=18 0 
+0 360
+0 54
+cob=(7)
+cfi=(7)
+cfn=(1564)
+calls=18 0 
+0 4822
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=18 0 
+0 1898
+0 72
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=18 0 
+0 360
+0 72
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=18 0 
+0 360
+0 881
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=18 0 
+0 360
+0 72
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=18 0 
+0 360
+0 943
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=18 0 
+0 270
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=18 0 
+0 270
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=18 0 
+0 270
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=18 0 
+0 270
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=18 0 
+0 1544
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=18 0 
+0 1908
+0 414
+cfn=(1232) std::map<int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >, std::less<int>, std::allocator<std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > > >::operator[](int const&)
+calls=9 0 
+0 275
+0 517
+cfn=(1232)
+calls=45 0 
+0 1375
+0 27
+cfn=(1232)
+calls=9 0 
+0 275
+0 135
+cfn=(1232)
+calls=9 0 
+0 288
+0 471
+cfn=(1232)
+calls=41 0 
+0 1284
+0 27
+cfn=(1232)
+calls=9 0 
+0 288
+0 459
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=12 0 
+0 1284
+0 168
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=12 0 
+0 1164
+0 264
+cfn=(1503) graphletCountFromPrefix(TemporalNetwork*, std::vector<TEvent, std::allocator<TEvent> >*, std::map<std::string, int, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >*, std::map<std::pair<int, std::string>, int, std::less<std::pair<int, std::string> >, std::allocator<std::pair<std::pair<int, std::string> const, int> > >*, int, int, int)'2
+calls=12 0 
+0 946204
+0 48
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=12 0 
+0 1044
+0 375
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=57 0 
+0 1209
+0 1845
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=14 0 
+0 392
+0 44
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=4 0 
+0 80
+0 20
+cfn=(1584)
+calls=4 0 
+0 1529
+0 12
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=4 0 
+0 60
+0 64
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=18 0 
+0 504
+0 108
+cob=(7)
+cfi=(7)
+cfn=(862)
+calls=18 0 
+0 4140
+0 54
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=7 0 
+0 604
+0 36
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=9 0 
+0 783
+0 27
+cfn=(1578)
+calls=9 0 
+0 1926
+0 18
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=9 0 
+0 135
+0 36
+cfn=(1578)
+calls=9 0 
+0 1926
+0 18
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=9 0 
+0 863
+0 96
+cfn=(1344) std::vector<TEvent, std::allocator<TEvent> >::_M_insert_aux(__gnu_cxx::__normal_iterator<TEvent*, std::vector<TEvent, std::allocator<TEvent> > >, TEvent const&)
+calls=12 0 
+0 4808
+0 60
+cfn=(1212)
+calls=8 0 
+0 856
+0 28
+cfn=(1344)
+calls=4 0 
+0 1710
+0 28
+cfn=(1344)
+calls=8 0 
+0 2152
+0 16
+
+fn=(1503)
+0 315
+cfn=(1504)
+calls=21 0 
+0 598691
+0 63
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=21 0 
+0 420
+0 378
+cfn=(1508)
+calls=21 0 
+0 4893
+0 180
+cfn=(1508)
+calls=36 0 
+0 8166
+0 114
+cob=(7)
+cfi=(7)
+cfn=(1358)
+calls=57 0 
+0 732
+0 423
+cfn=(1580)
+calls=21 0 
+0 10702
+0 825
+cob=(7)
+cfi=(7)
+cfn=(1358)
+calls=57 0 
+0 732
+0 585
+cfn=(1582)
+calls=57 0 
+0 17354
+0 120
+cfn=(1578)
+calls=21 0 
+0 5904
+0 2282
+cfn=(1212)
+calls=6 0 
+0 3019
+0 1140
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=45 0 
+0 3960
+0 855
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=45 0 
+0 37665
+0 495
+cob=(7)
+cfi=(7)
+cfn=(424)
+calls=45 0 
+0 1350
+0 270
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=45 0 
+0 37665
+0 1230
+cob=(7)
+cfi=(7)
+cfn=(1408)
+calls=45 0 
+0 31938
+0 180
+cob=(7)
+cfi=(7)
+cfn=(1532)
+calls=45 0 
+0 10845
+0 135
+cob=(7)
+cfi=(7)
+cfn=(1210)
+calls=45 0 
+0 1260
+0 90
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=45 0 
+0 675
+0 90
+cob=(7)
+cfi=(7)
+cfn=(1570)
+calls=45 0 
+0 10993
+0 228
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=57 0 
+0 1140
+0 228
+cob=(7)
+cfi=(7)
+cfn=(974)
+calls=57 0 
+0 14813
+0 228
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=57 0 
+0 1140
+0 171
+cob=(7)
+cfi=(7)
+cfn=(1564)
+calls=57 0 
+0 18235
+0 114
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=57 0 
+0 5892
+0 228
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=57 0 
+0 1140
+0 228
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=57 0 
+0 1140
+0 2909
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=57 0 
+0 1140
+0 228
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=57 0 
+0 1140
+0 3135
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=57 0 
+0 855
+0 114
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=57 0 
+0 855
+0 114
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=57 0 
+0 855
+0 114
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=57 0 
+0 855
+0 114
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=57 0 
+0 2857
+0 114
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=57 0 
+0 6042
+0 948
+cfn=(1232)
+calls=12 0 
+0 377
+0 646
+cfn=(1232)
+calls=59 0 
+0 1831
+0 36
+cfn=(1232)
+calls=12 0 
+0 377
+0 178
+cfn=(1232)
+calls=12 0 
+0 375
+0 611
+cfn=(1232)
+calls=57 0 
+0 1761
+0 36
+cfn=(1232)
+calls=12 0 
+0 375
+0 468
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=9 0 
+0 963
+0 126
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=9 0 
+0 576
+0 198
+cfn=(1503)
+calls=9 0 
+0 463438
+0 36
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=9 0 
+0 738
+0 293
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=9 0 
+0 963
+0 99
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=9 0 
+0 873
+0 243
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=9 0 
+0 783
+0 581
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=186 0 
+0 4029
+0 6342
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=54 0 
+0 1340
+0 300
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=32 0 
+0 640
+0 12
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=3 0 
+0 60
+0 175
+cfn=(1584)
+calls=35 0 
+0 20173
+0 105
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=35 0 
+0 525
+0 210
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=57 0 
+0 1760
+0 162
+cob=(7)
+cfi=(7)
+cfn=(862)
+calls=12 0 
+0 2760
+0 138
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=9 0 
+0 963
+0 99
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=9 0 
+0 873
+0 266
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=9 0 
+0 753
+0 51
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=9 0 
+0 783
+0 75
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=21 0 
+0 1827
+0 63
+cfn=(1578)
+calls=21 0 
+0 5949
+0 42
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=21 0 
+0 315
+0 84
+cfn=(1578)
+calls=21 0 
+0 5949
+0 42
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=21 0 
+0 1680
+0 234
+cfn=(1344)
+calls=9 0 
+0 3811
+0 99
+cfn=(1212)
+calls=15 0 
+0 2060
+0 42
+cfn=(1344)
+calls=4 0 
+0 1412
+0 31
+cfn=(1344)
+calls=9 0 
+0 2277
+0 102
+
+fn=(1684)
+0 33
+cfn=(1686)
+calls=1 0 
+0 277
+0 2
+
+fn=(1686)
+0 55
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=1 0 
+0 207
+0 6
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=3 0 
+0 621
+0 48
+cob=(7)
+cfi=(7)
+cfn=(1224)
+calls=4 0 
+0 187
+0 63
+
+fn=(1702) std::_Rb_tree<std::string, std::pair<std::string const, int>, std::_Select1st<std::pair<std::string const, int> >, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<std::string const, int> >*)
+0 896
+cfn=(1703) std::_Rb_tree<std::string, std::pair<std::string const, int>, std::_Select1st<std::pair<std::string const, int> >, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<std::string const, int> >*)'2
+calls=1 0 
+0 19
+0 6
+cfn=(1703)
+calls=2 0 
+0 247
+0 9
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=3 0 
+0 318
+0 6
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=3 0 
+0 261
+0 30
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=8 0 
+0 848
+0 16
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=8 0 
+0 696
+0 68
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=16 0 
+0 1696
+0 32
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=16 0 
+0 1392
+0 106
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=20 0 
+0 2120
+0 60
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=20 0 
+0 1740
+0 115
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=19 0 
+0 2014
+0 38
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=19 0 
+0 1653
+0 78
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=8 0 
+0 848
+0 16
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=8 0 
+0 696
+0 152
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=24 0 
+0 2544
+0 48
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=24 0 
+0 2088
+0 193
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=29 0 
+0 3074
+0 58
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=29 0 
+0 2523
+0 163
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=21 0 
+0 2226
+0 42
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=21 0 
+0 1827
+0 42
+
+fn=(1703)
+0 45
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 106
+0 2
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=1 0 
+0 87
+0 26
+
+fn=(1704) std::_Rb_tree<std::pair<int, std::string>, std::pair<std::pair<int, std::string> const, int>, std::_Select1st<std::pair<std::pair<int, std::string> const, int> >, std::less<std::pair<int, std::string> >, std::allocator<std::pair<std::pair<int, std::string> const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<std::pair<int, std::string> const, int> >*)
+0 342
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=12 0 
+0 1272
+0 24
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=12 0 
+0 1044
+0 49
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=5 0 
+0 530
+0 10
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=5 0 
+0 430
+0 58
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=8 0 
+0 848
+0 16
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=8 0 
+0 696
+0 76
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=12 0 
+0 1272
+0 24
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=12 0 
+0 1044
+0 34
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=2 0 
+0 212
+0 4
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=2 0 
+0 174
+0 4
+
+fn=(392)
+0 15
+cob=(2)
+cfi=(2)
+cfn=(394)
+calls=1 0 
+0 91489
+0 10
+
+fn=(774)
+0 10
+cob=(3)
+cfi=(3)
+cfn=(780)
+calls=1 0 
+0 67
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1140
+0 7
+cob=(7)
+cfi=(7)
+cfn=(792)
+calls=1 0 
+0 64961
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 986
+0 12
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=1 0 
+0 40
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1175
+0 8
+cob=(7)
+cfi=(7)
+cfn=(862)
+calls=1 0 
+0 3195
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 962
+0 8
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=1 0 
+0 14
+0 6
+cob=(7)
+cfi=(7)
+cfn=(862)
+calls=1 0 
+0 333
+0 8
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=1 0 
+0 14
+0 4
+cob=(7)
+cfi=(7)
+cfn=(862)
+calls=1 0 
+0 333
+0 7
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=1 0 
+0 14
+0 4
+cob=(7)
+cfi=(7)
+cfn=(862)
+calls=1 0 
+0 333
+0 6
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=1 0 
+0 14
+0 4
+cob=(7)
+cfi=(7)
+cfn=(862)
+calls=1 0 
+0 356
+0 7
+cob=(3)
+cfi=(3)
+cfn=(886)
+calls=1 0 
+0 630
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1164
+0 8
+cob=(3)
+cfi=(3)
+cfn=(886)
+calls=2 0 
+0 672
+0 19
+cob=(3)
+cfi=(3)
+cfn=(572)
+calls=1 0 
+0 27
+0 4
+cob=(7)
+cfi=(7)
+cfn=(862)
+calls=1 0 
+0 3071
+0 7
+cob=(7)
+cfi=(7)
+cfn=(922)
+calls=1 0 
+0 1212
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 962
+0 8
+cfn=(930)
+calls=1 0 
+0 29874
+0 2
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=1 0 
+0 200
+0 9
+cfn=(1054) TemporalNetwork::TemporalNetwork(bool, std::vector<std::string, std::allocator<std::string> >, char)
+calls=1 0 
+0 123215
+0 3
+cfn=(1340)
+calls=1 0 
+0 547
+0 4
+cfn=(1342) TemporalNetwork::getEvents()
+calls=1 0 
+0 5513
+0 7
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=1 0 
+0 82
+0 6
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 4650
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1570
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1408)
+calls=1 0 
+0 2712
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 866
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 360
+0 8
+cob=(7)
+cfi=(7)
+cfn=(1408)
+calls=1 0 
+0 384
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 316
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1440)
+calls=1 0 
+0 4033
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1642
+0 5
+cob=(3)
+cfi=(3)
+cfn=(1484)
+calls=1 0 
+0 110
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1172
+0 5
+cob=(3)
+cfi=(3)
+cfn=(1484)
+calls=1 0 
+0 110
+0 5
+cob=(3)
+cfi=(3)
+cfn=(1484)
+calls=1 0 
+0 110
+0 5
+cfn=(1488)
+calls=1 0 
+0 1302
+0 3
+cfn=(1494) std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(char const*, std::_Ios_Openmode) [clone .clone.3]
+calls=1 0 
+0 3850
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 426
+0 4
+cfn=(1488)
+calls=1 0 
+0 410
+0 4
+cfn=(1494)
+calls=1 0 
+0 3060
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=1 0 
+0 20
+0 12
+cfn=(1500) graphletCount(TemporalNetwork*, int, int, int, std::basic_ofstream<char, std::char_traits<char> >*, std::basic_ofstream<char, std::char_traits<char> >*, std::string, int, char)
+calls=1 0 
+0 2088804
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 15
+0 5
+cob=(3)
+cfi=(3)
+cfn=(780)
+calls=1 0 
+0 67
+0 5
+cfn=(1488)
+calls=1 0 
+0 335
+0 4
+cfn=(1494)
+calls=1 0 
+0 6063
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 277
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1414)
+calls=1 0 
+0 396
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1088
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1440)
+calls=1 0 
+0 250
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 201
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1414)
+calls=1 0 
+0 385
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1440)
+calls=1 0 
+0 250
+0 8
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 224
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1732)
+calls=1 0 
+0 6136
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1120
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1440)
+calls=1 0 
+0 250
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 393
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1732)
+calls=1 0 
+0 2412
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1440)
+calls=1 0 
+0 337
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1718)
+calls=1 0 
+0 816
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 101
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1718)
+calls=1 0 
+0 148
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 101
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1718)
+calls=1 0 
+0 799
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 106
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 7
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 101
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 106
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 106
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 106
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 101
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 106
+0 12
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=1 0 
+0 20
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=1 0 
+0 20
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=1 0 
+0 20
+0 4
+cfn=(1706) generate_vector_file(std::string, std::string, std::string)
+calls=1 0 
+0 254345
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 15
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 15
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 15
+0 1
+
+fn=(1232)
+0 8218
+cfn=(1234) std::_Rb_tree<int, std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > >, std::_Select1st<std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > >, std::less<int>, std::allocator<std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > >, std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > const&)
+calls=4 0 
+0 1386
+0 1234
+
+fn=(1344)
+0 1902
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=60 0 
+0 7870
+0 1080
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=60 0 
+0 3522
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1180
+0 480
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=60 0 
+0 1440
+0 214
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=34 0 
+0 2923
+0 916
+
+fn=(1700) std::map<std::string, int, std::less<std::string>, std::allocator<std::pair<std::string const, int> > >::~map()
+0 3
+cfn=(1702)
+calls=1 0 
+0 29522
+0 2
+
+fn=(1212)
+0 48840
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=153 0 
+0 3060
+0 765
+cfn=(1214)
+calls=153 0 
+0 63673
+0 459
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=153 0 
+0 2295
+0 2304
+
+fn=(1236) std::_Rb_tree<int, std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > >, std::_Select1st<std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > >, std::less<int>, std::allocator<std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > > >::_M_insert_unique(std::pair<int const, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > > const&)
+0 25
+cfn=(1238)
+calls=1 0 
+0 296
+0 2
+
+fn=(1578)
+0 3300
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=120 0 
+0 10350
+0 780
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=180 0 
+0 15655
+0 1320
+
+fn=(1680) std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_erase(std::_Rb_tree_node<int>*)
+0 1270
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=20 0 
+0 1640
+0 166
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=42 0 
+0 3544
+0 724
+
+fn=(1708) std::_Rb_tree<std::string, std::pair<std::string const, std::string>, std::_Select1st<std::pair<std::string const, std::string> >, std::less<std::string>, std::allocator<std::pair<std::string const, std::string> > >::_M_insert_unique_(std::_Rb_tree_const_iterator<std::pair<std::string const, std::string> >, std::pair<std::string const, std::string> const&)
+0 136
+cfn=(1710) std::_Rb_tree<std::string, std::pair<std::string const, std::string>, std::_Select1st<std::pair<std::string const, std::string> >, std::less<std::string>, std::allocator<std::pair<std::string const, std::string> > >::_M_insert_unique(std::pair<std::string const, std::string> const&)
+calls=1 0 
+0 321
+0 25
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=6 0 
+0 143
+0 42
+cfn=(1712)
+calls=6 0 
+0 2083
+0 6
+
+fn=(412)
+0 3
+cob=(7)
+cfi=(7)
+cfn=(418)
+calls=1 0 
+0 89056
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1067
+0 5
+cob=(3)
+cfi=(3)
+cfn=(342)
+calls=1 0 
+0 62
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1260
+
+fn=(1054)
+0 54
+cob=(7)
+cfi=(7)
+cfn=(1262)
+calls=4 0 
+0 8933
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1498
+0 20
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=4 0 
+0 28
+0 8
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=4 0 
+0 424
+0 8
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=4 0 
+0 28
+0 8
+cob=(7)
+cfi=(7)
+cfn=(1322)
+calls=4 0 
+0 3468
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1442
+0 40
+cfn=(1056)
+calls=4 0 
+0 29231
+0 12
+cob=(7)
+cfi=(7)
+cfn=(1092)
+calls=4 0 
+0 12
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1243
+0 230
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=12 0 
+0 4706
+0 6
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=1 0 
+0 4583
+0 70
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=9 0 
+0 792
+0 180
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=9 0 
+0 7533
+0 108
+cob=(7)
+cfi=(7)
+cfn=(424)
+calls=9 0 
+0 270
+0 72
+cob=(7)
+cfi=(7)
+cfn=(948)
+calls=9 0 
+0 1953
+0 63
+cob=(7)
+cfi=(7)
+cfn=(956)
+calls=9 0 
+0 189
+0 36
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=9 0 
+0 7533
+0 99
+cob=(7)
+cfi=(7)
+cfn=(1246)
+calls=9 0 
+0 2627
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1594
+0 18
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=9 0 
+0 954
+0 144
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=27 0 
+0 8768
+0 198
+cob=(7)
+cfi=(7)
+cfn=(792)
+calls=9 0 
+0 2387
+0 685
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=9 0 
+0 914
+0 54
+cob=(7)
+cfi=(7)
+cfn=(792)
+calls=9 0 
+0 1902
+0 662
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=9 0 
+0 914
+0 54
+cob=(7)
+cfi=(7)
+cfn=(792)
+calls=9 0 
+0 2097
+0 27
+cfn=(1212)
+calls=9 0 
+0 848
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=9 0 
+0 914
+0 36
+cob=(7)
+cfi=(7)
+cfn=(792)
+calls=9 0 
+0 1802
+0 27
+cfn=(1212)
+calls=9 0 
+0 924
+0 36
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=9 0 
+0 914
+0 72
+cfn=(1232)
+calls=9 0 
+0 615
+0 105
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=18 0 
+0 1079
+0 53
+cob=(7)
+cfi=(7)
+cfn=(1210)
+calls=9 0 
+0 752
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1028
+0 72
+cfn=(1232)
+calls=9 0 
+0 1342
+0 41
+cob=(7)
+cfi=(7)
+cfn=(792)
+calls=1 0 
+0 198
+0 3
+cfn=(1212)
+calls=1 0 
+0 2154
+0 6
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 15
+0 16
+cob=(7)
+cfi=(7)
+cfn=(792)
+calls=3 0 
+0 599
+0 9
+cfn=(1212)
+calls=3 0 
+0 3569
+0 18
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=3 0 
+0 45
+0 23
+cfn=(1240) std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >::_M_insert_aux(__gnu_cxx::__normal_iterator<std::pair<int, int>*, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > > >, std::pair<int, int> const&)
+calls=6 0 
+0 2152
+0 24
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=9 0 
+0 63
+0 13
+cob=(7)
+cfi=(7)
+cfn=(1170)
+calls=1 0 
+0 1432
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1224
+0 6
+cob=(7)
+cfi=(7)
+cfn=(1174)
+calls=1 0 
+0 2
+0 25
+cfn=(1240)
+calls=8 0 
+0 1984
+0 16
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=4 0 
+0 28
+0 16
+
+fn=(1234)
+0 83
+cfn=(1236)
+calls=1 0 
+0 323
+0 13
+cfn=(1238)
+calls=3 0 
+0 964
+0 3
+
+fn=(1494)
+0 36
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=3 0 
+0 264
+0 54
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=3 0 
+0 2511
+0 15
+cob=(7)
+cfi=(7)
+cfn=(1062)
+calls=3 0 
+0 882
+0 9
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=3 0 
+0 2511
+0 12
+cob=(7)
+cfi=(7)
+cfn=(1086)
+calls=3 0 
+0 6610
+0 21
+cob=(7)
+cfi=(7)
+cfn=(1030)
+calls=3 0 
+0 24
+0 24
+
+fn=(1508)
+0 2533
+cob=(7)
+cfi=(7)
+cfn=(1594)
+calls=2 0 
+0 36
+0 14
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=2 0 
+0 214
+0 20
+cob=(7)
+cfi=(7)
+cfn=(1224)
+calls=2 0 
+0 184
+0 2562
+cfn=(1510) std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_insert_unique(std::pair<int const, int> const&)
+calls=90 0 
+0 18905
+0 594
+cfn=(1512) std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_insert_(std::_Rb_tree_node_base const*, std::_Rb_tree_node_base const*, std::pair<int const, int> const&)
+calls=126 0 
+0 25575
+0 147
+cfn=(1512)
+calls=7 0 
+0 1246
+0 7
+
+fn=(1580)
+0 300
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=30 0 
+0 4504
+0 480
+cfn=(1581) std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_copy(std::_Rb_tree_node<std::pair<int const, int> > const*, std::_Rb_tree_node<std::pair<int const, int> >*)'2
+calls=30 0 
+0 5305
+0 180
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=15 0 
+0 2424
+0 465
+
+fn=(1581)
+0 300
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=30 0 
+0 4345
+0 660
+
+fn=(1586)
+0 26
+cfn=(1588)
+calls=1 0 
+0 269
+0 5
+
+fn=(1666) std::basic_istringstream<char, std::char_traits<char>, std::allocator<char> >::basic_istringstream(std::string const&, std::_Ios_Openmode) [clone .clone.2]
+0 1092
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=91 0 
+0 8008
+0 1729
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=91 0 
+0 76167
+0 1092
+cob=(7)
+cfi=(7)
+cfn=(424)
+calls=91 0 
+0 2730
+0 728
+cob=(7)
+cfi=(7)
+cfn=(948)
+calls=91 0 
+0 17969
+0 546
+cob=(7)
+cfi=(7)
+cfn=(956)
+calls=91 0 
+0 1911
+0 273
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=91 0 
+0 76167
+0 728
+
+fn=(1240)
+0 282
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=14 0 
+0 2202
+0 534
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=10 0 
+0 840
+0 278
+
+fn=(1500)
+0 46
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=1 0 
+0 112
+0 9
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=1 0 
+0 114
+0 13
+cfn=(1344)
+calls=1 0 
+0 232
+0 56
+cfn=(1344)
+calls=8 0 
+0 1816
+0 72
+cfn=(1502)
+calls=9 0 
+0 1140182
+0 36
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=9 0 
+0 783
+0 60
+cob=(7)
+cfi=(7)
+cfn=(1446)
+calls=7 0 
+0 371
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 866
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1468)
+calls=7 0 
+0 4484
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 906
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1612)
+calls=7 0 
+0 103
+0 56
+cob=(7)
+cfi=(7)
+cfn=(1370)
+calls=7 0 
+0 2320
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1944
+0 21
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=7 0 
+0 1407
+0 21
+cob=(7)
+cfi=(7)
+cfn=(1408)
+calls=7 0 
+0 2321
+0 69
+cfn=(1056)
+calls=1 0 
+0 5007
+0 441
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=42 0 
+0 840
+0 2114
+cob=(7)
+cfi=(7)
+cfn=(1672)
+calls=42 0 
+0 9864
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1026
+0 10168
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=142 0 
+0 33108
+0 568
+cob=(7)
+cfi=(7)
+cfn=(974)
+calls=142 0 
+0 62866
+0 426
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=142 0 
+0 2840
+0 568
+cob=(7)
+cfi=(7)
+cfn=(1678)
+calls=142 0 
+0 36754
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 946
+0 284
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=142 0 
+0 14372
+0 426
+cfn=(1212)
+calls=142 0 
+0 97803
+0 3936
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=142 0 
+0 2130
+0 2366
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=100 0 
+0 17000
+0 84
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=42 0 
+0 4494
+0 1136
+cob=(7)
+cfi=(7)
+cfn=(1224)
+calls=142 0 
+0 6444
+0 646
+cfn=(1680)
+calls=38 0 
+0 722
+0 126
+cfn=(1680)
+calls=42 0 
+0 6622
+0 240
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=80 0 
+0 6960
+0 244
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=42 0 
+0 4452
+0 2038
+cfn=(1212)
+calls=39 0 
+0 9848
+0 195
+cob=(7)
+cfi=(7)
+cfn=(1612)
+calls=39 0 
+0 606
+0 874
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=43 0 
+0 19243
+0 298
+cfn=(1666)
+calls=42 0 
+0 87107
+0 294
+cob=(7)
+cfi=(7)
+cfn=(1246)
+calls=42 0 
+0 8489
+0 84
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=42 0 
+0 4452
+0 462
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=84 0 
+0 26455
+0 602
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=35 0 
+0 700
+0 175
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=35 0 
+0 525
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 105
+0 70
+cfn=(994)
+calls=7 0 
+0 5853
+0 91
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=42 0 
+0 294
+0 92
+cob=(7)
+cfi=(7)
+cfn=(1358)
+calls=4 0 
+0 52
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1696)
+calls=1 0 
+0 803
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1498
+0 3
+cfn=(1698) std::_Rb_tree<int, std::pair<int const, int*>, std::_Select1st<std::pair<int const, int*> >, std::less<int>, std::allocator<std::pair<int const, int*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, int*> >*)
+calls=1 0 
+0 406
+0 2
+cfn=(1340)
+calls=1 0 
+0 4795
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1322)
+calls=1 0 
+0 771
+0 2
+cfn=(1700)
+calls=1 0 
+0 29527
+0 4
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=1 0 
+0 82
+0 3
+cfn=(1704)
+calls=1 0 
+0 8163
+0 3
+cfn=(1702)
+calls=1 0 
+0 1482
+0 10
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 7
+0 80
+cfn=(1682)
+calls=4 0 
+0 1329
+0 28
+cob=(7)
+cfi=(7)
+cfn=(1150)
+calls=4 0 
+0 788
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 795
+0 1105
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 273
+0 573
+cob=(7)
+cfi=(7)
+cfn=(1370)
+calls=142 0 
+0 23878
+0 426
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=142 0 
+0 28542
+0 284
+cob=(7)
+cfi=(7)
+cfn=(1358)
+calls=142 0 
+0 2104
+0 429
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=1 0 
+0 196
+0 60
+cob=(7)
+cfi=(7)
+cfn=(1612)
+calls=6 0 
+0 69
+0 32
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=4 0 
+0 800
+0 16
+cob=(7)
+cfi=(7)
+cfn=(1370)
+calls=4 0 
+0 656
+0 12
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=4 0 
+0 804
+0 8
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=4 0 
+0 60
+0 2280
+cob=(7)
+cfi=(7)
+cfn=(1408)
+calls=564 0 
+0 188231
+0 1692
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=564 0 
+0 113364
+0 4560
+cob=(7)
+cfi=(7)
+cfn=(1408)
+calls=4 0 
+0 1336
+0 12
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=4 0 
+0 784
+0 16
+cob=(7)
+cfi=(7)
+cfn=(1210)
+calls=4 0 
+0 112
+0 4
+
+fn=(1698)
+0 38
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=1 0 
+0 82
+0 5
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=1 0 
+0 87
+0 8
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=2 0 
+0 174
+0 12
+
+fn=(1706)
+0 16
+cfn=(1056)
+calls=1 0 
+0 21338
+0 92
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=1 0 
+0 20
+0 4
+cob=(7)
+cfi=(7)
+cfn=(974)
+calls=1 0 
+0 284
+0 11
+cfn=(1056)
+calls=1 0 
+0 3555
+0 25
+cob=(7)
+cfi=(7)
+cfn=(624)
+calls=1 0 
+0 88
+0 18
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=1 0 
+0 837
+0 5
+cob=(7)
+cfi=(7)
+cfn=(1062)
+calls=1 0 
+0 294
+0 5
+cob=(7)
+cfi=(7)
+cfn=(630)
+calls=1 0 
+0 837
+0 5
+cob=(7)
+cfi=(7)
+cfn=(1086)
+calls=1 0 
+0 1143
+0 7
+cob=(7)
+cfi=(7)
+cfn=(1030)
+calls=1 0 
+0 8
+0 6182
+cob=(7)
+cfi=(7)
+cfn=(1370)
+calls=7 0 
+0 1186
+0 294
+cob=(7)
+cfi=(7)
+cfn=(1446)
+calls=42 0 
+0 2226
+0 84
+cob=(7)
+cfi=(7)
+cfn=(1468)
+calls=42 0 
+0 7434
+0 381
+cob=(7)
+cfi=(7)
+cfn=(1262)
+calls=1 0 
+0 665
+0 4
+cob=(7)
+cfi=(7)
+cfn=(1718)
+calls=1 0 
+0 148
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1426
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1322)
+calls=1 0 
+0 767
+0 3
+cfn=(1720)
+calls=1 0 
+0 2211
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 106
+0 89
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=42 0 
+0 4452
+0 130
+cob=(7)
+cfi=(7)
+cfn=(906)
+calls=1 0 
+0 117
+0 2
+cob=(7)
+cfi=(7)
+cfn=(1322)
+calls=1 0 
+0 767
+0 113
+cob=(7)
+cfi=(7)
+cfn=(1364)
+calls=35 0 
+0 6860
+0 330
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=8 0 
+0 3522
+0 53
+cfn=(1666)
+calls=7 0 
+0 14526
+0 84
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 105
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1246)
+calls=7 0 
+0 1414
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 742
+0 112
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=21 0 
+0 7513
+0 133
+cob=(7)
+cfi=(7)
+cfn=(1210)
+calls=7 0 
+0 196
+0 21
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 105
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 105
+0 79
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=9 0 
+0 202
+0 18
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=6 0 
+0 137
+0 117
+cob=(7)
+cfi=(7)
+cfn=(1210)
+calls=7 0 
+0 196
+0 42
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=7 0 
+0 140
+0 21
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=7 0 
+0 105
+0 28
+cfn=(1708)
+calls=7 0 
+0 2756
+0 21
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 49
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 105
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 49
+0 609
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=43 0 
+0 19243
+0 298
+cfn=(1666)
+calls=42 0 
+0 87507
+0 294
+cob=(7)
+cfi=(7)
+cfn=(1246)
+calls=42 0 
+0 8494
+0 84
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=42 0 
+0 4442
+0 546
+cob=(7)
+cfi=(7)
+cfn=(962)
+calls=84 0 
+0 26436
+0 602
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=35 0 
+0 700
+0 175
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=35 0 
+0 525
+0 14
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 105
+0 77
+cfn=(994)
+calls=7 0 
+0 6338
+0 91
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=42 0 
+0 294
+0 56
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=7 0 
+0 49
+0 9
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 7
+0 3
+cob=(7)
+cfi=(7)
+cfn=(1012)
+calls=1 0 
+0 7
+0 1
+
+fn=(1710)
+0 23
+cfn=(1712)
+calls=1 0 
+0 294
+0 4
+
+fn=(1218)
+0 1821
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=46 0 
+0 6422
+0 214
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=107 0 
+0 13604
+0 918
+cob=(7)
+cfi=(7)
+cfn=(1004)
+calls=153 0 
+0 3060
+0 1071
+cob=(7)
+cfi=(7)
+cfn=(1224)
+calls=153 0 
+0 14494
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1739
+0 2135
+cob=(7)
+cfi=(7)
+cfn=(1230)
+calls=107 0 
+0 2629
+0 214
+
+fn=(1342)
+0 316
+cob=(7)
+cfi=(7)
+cfn=(1358)
+calls=4 0 
+0 52
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1459
+0 25
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=1 0 
+0 180
+0 13
+cob=(3)
+cfi=(3)
+cfn=(1350)
+calls=1 0 
+0 114
+0 30
+cfn=(1344)
+calls=5 0 
+0 3309
+0 15
+
+fn=(1510)
+0 2970
+cfn=(1512)
+calls=90 0 
+0 15755
+0 180
+
+fn=(1512)
+0 3190
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=97 0 
+0 10384
+0 252
+cob=(7)
+cfi=(7)
+cfn=(816)
+calls=126 0 
+0 14631
+0 2230
+cob=(7)
+cfi=(7)
+cfn=(1224)
+calls=223 0 
+0 8597
+0 3292
+
+ob=(5)
+fl=(5)
+fn=(214)
+0 6
+
+fn=(1884)
+0 10
+cob=(3)
+cfi=(3)
+cfn=(1830)
+calls=1 0 
+0 74
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 1292
+0 13
+
+fn=(208)
+0 6
+
+fn=(220)
+0 11
+
+ob=(4)
+fl=(4)
+fn=(1818)
+0 10
+cob=(3)
+cfi=(3)
+cfn=(1830)
+calls=1 0 
+0 74
+cob=(1)
+cfi=(1)
+cfn=(338)
+calls=1 0 
+0 873
+0 13
+
+fn=(180)
+0 6
+
+fn=(174)
+0 6
+
+fn=(186)
+0 11
+
+totals: 4042604
