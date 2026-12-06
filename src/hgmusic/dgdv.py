@@ -40,7 +40,7 @@ REPO = Path(__file__).resolve().parents[2]
 DG_DIR = REPO / "dynamic_graphlets"
 SOURCE = DG_DIR / "src" / "count_tmp_graphlets.cpp"
 VECTOR_DIR = DG_DIR / "vector_files"
-BINARY = DG_DIR / "build" / "count_tmp_graphlets"
+BINARY = DG_DIR / "build" / ("count_tmp_graphlets.exe" if os.name == "nt" else "count_tmp_graphlets")
 # Compile-time shim: missing <unistd.h> + GNU-style getopt (see the header).
 SHIM = REPO / "data_extraction" / "compat" / "gnu_getopt.h"
 

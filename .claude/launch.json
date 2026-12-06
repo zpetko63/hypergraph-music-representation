@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "slide-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "C:/Users/zpetk/AppData/Local/Temp/claude/s/254362852079/scratchpad"],
+      "port": 8765
+    }
+  ]
+}
