@@ -109,3 +109,25 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# ==============================================================================
+# 7. C++ BUILD OUTPUT (dynamic graphlet counter)
+# ==============================================================================
+# Compiled counter (rebuilt from dynamic_graphlets/Makefile or by src/hgmusic/dgdv.py)
+dynamic_graphlets/count_tmp_graphlets
+*.exe
+*.o
+*.obj
+*.ilk
+*.idb
+*.pdb
+*.tlog
+*.lastbuildstate
+# Visual Studio project and cache files
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.sdf
+*.suo
+Debug/
+Release/
