@@ -289,8 +289,8 @@ they share another within the next `horizon` years. Features
 (`temporal.pair_features`) use albums up to t only: common neighbours, Jaccard,
 Adamic-Adar, resource allocation, preferential attachment and degrees in G_t and
 in the co-credit graph, shortest path in G_t (capped at 4), pair history, and
-each artist's activity. Extra node features such as temporal GDVs plug in through
-`node_features`. On the 1965-1989 rock scope with horizon 1 there are
+each artist's activity. Extra node features such as GDVs (`TemporalData.gdvs`) plug in
+through `node_features`. On the 1965-1989 rock scope with horizon 1 there are
 2.6k-299k candidates per year (they accumulate), 1-4% positive from 1968 on
 (more in the first, history-poor years), covering 27-64% (usually 40-55%) of
 each year's new edges; the rest meet and repeat within the same year.
@@ -435,8 +435,8 @@ release_group_tag + tag + genre                -> album genre labels
   timing, what the pairwise projection loses, and an ego network.
 - [`05_link_prediction_baselines.ipynb`](../notebooks/05_link_prediction_baselines.ipynb):
   the repeated-collaboration task year by year, time-based splits, heuristic
-  scores, logistic regression and gradient boosting by feature group, feature
-  importance, and the node-feature hook for temporal GDVs.
+  scores, logistic regression and gradient boosting by feature group, and feature
+  importance.
 - [`06_temporal_clustering.ipynb`](../notebooks/06_temporal_clustering.ipynb):
   activity networks per 3-year window; four community-detection methods against
   randomized networks; how fast scene structure drifts; five data-placed eras;

@@ -183,6 +183,20 @@ class TemporalData:
             raise FileNotFoundError(f"{path} not found. Run: {cmd}")
         return pd.read_parquet(path).add_prefix(prefix)
 
+    # ------------------------------------------------------------ static GDVs
+    def gdvs(self, t, graph="G", prefix=None):
+        """Static GDVs at cutoff year t (albums up to t only), counted with ORCA by
+        data_extraction/10_build_gdvs.py. graph "G" = G_t (2+ shared albums),
+        "C" = co-credit graph C_t (1+ shared album). DataFrame indexed by node_id,
+        columns prefix + o0..o14 (default prefix "gdv<graph>_"). Artists without an
+        edge in that graph are not listed (pair_features fills them with 0).
+        """
+        path = self.path / "gdv" / graph / f"gdv_{t}.parquet"
+        if not path.exists():
+            raise FileNotFoundError(f"{path} not found. Run: python data_extraction/10_build_gdvs.py "
+                                    f"--name {self.path.name} --graphs {graph}")
+        return pd.read_parquet(path).add_prefix(f"gdv{graph}_" if prefix is None else prefix)
+
     def new_edges(self, t, horizon=1, min_albums=MIN_ALBUMS):
         """Pairs that become edges in years t+1 .. t+horizon."""
         before = self.pair_state(t)
@@ -237,7 +251,7 @@ class TemporalData:
         """Feature table for (u, v) pairs at year t, symmetric in u and v.
 
         G = snapshot graph (2+ shared albums), C = co-credit graph (1+ album).
-        node_features: optional DataFrame indexed by node_id (e.g. temporal GDVs);
+        node_features: optional DataFrame indexed by node_id (e.g. GDVs);
         each column f is added as f_sum and f_absdiff.
         """
         u = pairs["u"].to_numpy()

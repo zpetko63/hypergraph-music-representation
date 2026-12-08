@@ -131,3 +131,12 @@ dynamic_graphlets/count_tmp_graphlets
 *.suo
 Debug/
 Release/
+
+# ==============================================================================
+# 8. ORCA (graphlets/orca/, cloned from github.com/thocevar/orca, commit e146a8b)
+# ==============================================================================
+# keep orca.cpp, README.md, LICENSE and the reference outputs; skip the large
+# test-data archive and local test files (orca.exe is covered by *.exe above)
+graphlets/orca/random_graphs.zip
+graphlets/orca/my-node-4.out
+graphlets/orca/star.*
